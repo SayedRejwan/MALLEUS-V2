@@ -2,6 +2,10 @@
 
 Baseline: X-BONE headline recipe (Swin-T 320px, CVA fusion, MURA val AUC 0.8953, F1 78.78%, ADR 0.910).
 
+**Research base (2026-11-14):** `docs/research/SOTA_LANDSCAPE_2026.md` (evidence-based survey),
+`docs/research/GAP_ANALYSIS_AND_V2_TARGETS.md` (novelty claims C1–C6), `docs/research/DEVELOPMENT_BLUEPRINT.md`
+(engineering spec + experiment matrix + GPU budget). Blueprint sections govern implementation detail.
+
 ## Sprint 1 — Clean-room core (foundation)
 1.1 Data layer: MURA study loader (patient-level, view padding + mask), FracAtlas loader WITH bbox supervision, unified splits (train / val / carved held-out test — frozen threshold policy).
 1.2 Model layer: hierarchical Swin backbone + multi-view fusion module (CVA-evolved: attention pooling across views + spatial-preserving attention map), classification head, **supervised** localization head (bbox regression + IoU aux), typing head (7 anatomy classes).
@@ -19,7 +23,9 @@ Baseline: X-BONE headline recipe (Swin-T 320px, CVA fusion, MURA val AUC 0.8953,
 3.1 512px pipeline (mixed-resolution augmentation schedule), Swin-B option.
 3.2 TTA (rot/flip ensemble) + multi-seed weight averaging.
 3.3 Baseline sweep: ResNet18/50, DenseNet121, ViT-T under identical conditions (needed both as evidence and as the comparison table).
-**Exit gate:** headline table: MALLEUS vs baselines vs X-BONE-baseline.
+3.4 Foundation-model comparison row: MedGemma-class encoder + adapter (arXiv:2511.05600 protocol) under identical splits/τ policy.
+3.5 External validation: GRAZPEDWRI-DX wrist subset, zero-shot eval (study-level AUC + loc mAP vs their 67,771 objects; no domain training).
+**Exit gate:** headline table: MALLEUS vs baselines vs X-BONE-baseline; FM comparison row; cross-dataset table.
 
 ## Sprint 4 — Clinical product shell
 4.1 FastAPI service: DICOM/study ingest → predictions + heatmap overlays + JSON report.
