@@ -44,9 +44,11 @@ The `start` command checks the raw MURA installation, prepares `data\studies.npz
 Set-Location "F:\02_AI_ML_Projects\MALLEUS-V2"; .\.venv\Scripts\python.exe -m malleus.cli start
 ```
 
-The default raw dataset location is `G:\Downloads\archive\MURA-v1.1`. Override it with `--mura-root "D:\path\MURA-v1.1"` if moved. Use `--seed 43` for one run. Completed seed directories are skipped by default; `--no-skip-completed` retrains them.
+The default raw dataset location is `G:\Downloads\archive\MURA-v1.1`. Override it with `--mura-root "D:\path\MURA-v1.1"` if moved. Use `--seed 43` for one run. Completed seed directories are skipped by default. Unfinished seeds reload `last.pt` automatically. `--no-skip-completed` truly restarts completed seed runs in place for the same seed.
 
-Preprocessing and training both have live progress bars. Training displays epoch/batch progress, running loss, validation AUC, best score, early-stopping patience, and peak GPU memory in `history.json`. The first run also obtains the configured pretrained Swin-T weights. Test data is not used for model selection or validation predictions.
+Each epoch atomically updates `last.pt`, including model, EMA, optimizer, scheduler, AMP scaler, RNG state, completed epoch, history, best score, early-stopping state, configuration hash, and a dataset fingerprint. Rerunning the same command resumes from the last completed epoch. It rejects a different protocol or changed study contract; use a new `--output` for that run.
+
+Preprocessing and training both have live progress bars. Training displays epoch/batch progress, running loss, validation AUC, best score, early-stopping patience, and peak GPU memory in `history.json`. Interrupted training resumes automatically; model selection still uses `best.pt`. The first run also obtains the configured pretrained Swin-T weights. Test data is not used for model selection or validation predictions.
 
 To run only preprocessing:
 

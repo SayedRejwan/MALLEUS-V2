@@ -257,10 +257,14 @@ def start(
     for current_seed in seeds:
         run_output = output / f"seed_{current_seed}"
         prediction_file = run_output / "validation_predictions.csv"
-        if skip_completed and (run_output / "best.pt").exists() and prediction_file.exists():
+        completed = (run_output / "best.pt").exists() and prediction_file.exists()
+        if skip_completed and completed:
             typer.echo(f"Skipping completed seed {current_seed}: {run_output / 'best.pt'}")
         else:
-            checkpoint = train_model(data, settings, current_seed, run_output)
+            # Preserve automatic resume for unfinished runs; --no-skip-completed means a true restart
+            # for completed runs so the same seed can be retrained in place without stale optimizer state.
+            force_restart = completed and not skip_completed
+            checkpoint = train_model(data, settings, current_seed, run_output, resume=not force_restart)
             predictions = predict_studies(data, checkpoint, "validation", settings.training.device)
             predictions.to_csv(prediction_file, index=False)
             typer.echo(f"Seed {current_seed} checkpoint: {checkpoint}")

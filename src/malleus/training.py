@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import math
 import random
@@ -76,6 +77,25 @@ class NPZStudyDataset(Dataset):
             raise ValueError(f"No studies in split {split!r}")
         self.indices = indices
 
+    def fingerprint(self) -> str:
+        """Cheap immutable-contract fingerprint: identity arrays, shape/dtype, and image store size."""
+        digest = hashlib.sha256()
+        for array in (
+            self.study_ids,
+            self.labels,
+            self.splits,
+            self.patient_ids,
+            self.view_mask,
+        ):
+            digest.update(hashlib.sha256(np.ascontiguousarray(array).tobytes()).digest())
+        if self.images.ndim == 5:
+            digest.update(str(self.images.shape).encode())
+            digest.update(str(self.images.dtype).encode())
+        if self.image_path is not None:
+            digest.update(str(self.image_path.resolve()).encode())
+            digest.update(str(self.image_path.stat().st_size).encode())
+        return digest.hexdigest()
+
     def __len__(self) -> int:
         return len(self.indices)
 
@@ -146,7 +166,13 @@ def _resolve_device(requested: str) -> torch.device:
     return device
 
 
-def train_model(data_path: str | Path, config: ExperimentConfig, seed: int, output_dir: str | Path) -> Path:
+def train_model(
+    data_path: str | Path,
+    config: ExperimentConfig,
+    seed: int,
+    output_dir: str | Path,
+    resume: bool = True,
+) -> Path:
     """One code path for every variant. Validation selects checkpoints; test is inference-only."""
     config.validate()
     seed_everything(seed)
@@ -202,8 +228,41 @@ def train_model(data_path: str | Path, config: ExperimentConfig, seed: int, outp
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_factor)
     best_auc = -np.inf
     stale_epochs = 0
-    history = []
+    history: list[dict[str, Any]] = []
+    start_epoch = 0
     checkpoint = output / "best.pt"
+    latest_checkpoint = output / "last.pt"
+    dataset_fingerprint = train_data.fingerprint()
+    if resume and latest_checkpoint.exists():
+        state = torch.load(latest_checkpoint, map_location="cpu", weights_only=False)
+        if state.get("config_hash") != config.config_hash():
+            raise ValueError(
+                "Cannot resume: configuration changed. Use a new --output or delete runs/<run>/last.pt."
+            )
+        if int(state.get("seed", -1)) != seed:
+            raise ValueError("Cannot resume: checkpoint seed does not match the requested seed")
+        if state.get("dataset_fingerprint") != dataset_fingerprint:
+            raise ValueError("Cannot resume: prepared study data changed since the saved epoch")
+        model.load_state_dict(state["model"])
+        if ema_model is not None:
+            if "ema_model" not in state:
+                raise ValueError("Cannot resume: saved run lacks EMA weights required by this configuration")
+            ema_model.load_state_dict(state["ema_model"])
+        optimizer.load_state_dict(state["optimizer"])
+        scheduler.load_state_dict(state["scheduler"])
+        if hasattr(scaler, "load_state_dict"):
+            scaler.load_state_dict(state.get("scaler", {}))
+        best_auc = float(state["best_auc"])
+        stale_epochs = int(state["stale_epochs"])
+        history = list(state.get("history", []))
+        start_epoch = int(state["completed_epochs"])
+        if "torch_rng_state" in state:
+            torch.set_rng_state(state["torch_rng_state"])
+        if "cuda_rng_state" in state and torch.cuda.is_available():
+            torch.cuda.set_rng_state(state["cuda_rng_state"])
+        print(
+            f"Resumed from completed epoch {start_epoch}/{total_epochs}; remaining={total_epochs - start_epoch}"
+        )
     with Progress(
         TextColumn("{task.description}"),
         BarColumn(),
@@ -211,8 +270,12 @@ def train_model(data_path: str | Path, config: ExperimentConfig, seed: int, outp
         TextColumn("{task.completed}/{task.total}"),
         TimeRemainingColumn(),
     ) as progress:
-        epoch_task = progress.add_task(f"Epochs [{config.name} seed {seed}]", total=total_epochs)
-        for epoch in range(total_epochs):
+        epoch_task = progress.add_task(
+            f"Epochs [{config.name} seed {seed}]",
+            total=total_epochs,
+            completed=start_epoch,
+        )
+        for epoch in range(start_epoch, total_epochs):
             model.train()
             running_loss = 0.0
             optimizer.zero_grad(set_to_none=True)
@@ -301,6 +364,7 @@ def train_model(data_path: str | Path, config: ExperimentConfig, seed: int, outp
             if val_auc > best_auc + config.training.min_delta:
                 best_auc = val_auc
                 stale_epochs = 0
+                best_temporary = output / "best.pt.tmp"
                 torch.save(
                     {
                         "model": evaluation_model.state_dict(),
@@ -308,10 +372,32 @@ def train_model(data_path: str | Path, config: ExperimentConfig, seed: int, outp
                         "seed": seed,
                         "validation_auc": val_auc,
                     },
-                    checkpoint,
+                    best_temporary,
                 )
+                best_temporary.replace(checkpoint)
             else:
                 stale_epochs += 1
+            state = {
+                "completed_epochs": epoch + 1,
+                "model": model.state_dict(),
+                "optimizer": optimizer.state_dict(),
+                "scheduler": scheduler.state_dict(),
+                "scaler": scaler.state_dict() if hasattr(scaler, "state_dict") else {},
+                "best_auc": best_auc,
+                "stale_epochs": stale_epochs,
+                "history": history,
+                "config_hash": config.config_hash(),
+                "seed": seed,
+                "dataset_fingerprint": dataset_fingerprint,
+                "torch_rng_state": torch.get_rng_state(),
+            }
+            if ema_model is not None:
+                state["ema_model"] = ema_model.state_dict()
+            if device.type == "cuda":
+                state["cuda_rng_state"] = torch.cuda.get_rng_state()
+            state_temporary = output / "last.pt.tmp"
+            torch.save(state, state_temporary)
+            state_temporary.replace(latest_checkpoint)
             progress.advance(epoch_task)
             progress.console.print(
                 f"Epoch {epoch + 1}/{total_epochs}: loss={record['train_loss']:.5f} "

@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 import torch
 
+from malleus import training as training_module
 from malleus.config import EvaluationConfig, ExperimentConfig, ModelConfig, TrainingConfig
 from malleus.evaluation import evaluate_run
 from malleus.models import MultiViewFractureModel
@@ -151,6 +152,56 @@ def test_cuda_amp_training_when_available(tmp_path):
     assert checkpoint.exists()
     history = json.loads((tmp_path / "cuda_run" / "history.json").read_text())
     assert history[0]["gpu_memory_mib"] > 0
+
+
+def test_resume_from_last_completed_epoch(tmp_path, monkeypatch):
+    data = tmp_path / "studies.npz"
+    _write_npz(data)
+    config = ExperimentConfig(
+        name="resume_model",
+        seeds=(43,),
+        model=ModelConfig(backbone="resnet18", image_size=32, max_views=2, localization_head=False),
+        training=TrainingConfig(
+            epochs=2,
+            batch_size=4,
+            gradient_accumulation=1,
+            warmup_epochs=0,
+            early_stopping_patience=2,
+            typing_weight=0,
+            localization_weight=0,
+            amp=False,
+            device="cpu",
+        ),
+    )
+    run = tmp_path / "resume_run"
+    calls = {"n": 0}
+
+    class CrashAfterValidation(MultiViewFractureModel):
+        def forward(self, *args, **kwargs):
+            calls["n"] += 1
+            if calls["n"] == 6:
+                raise RuntimeError("simulated interruption after first epoch")
+            return super().forward(*args, **kwargs)
+
+    monkeypatch.setattr(training_module, "MultiViewFractureModel", CrashAfterValidation)
+    with pytest.raises(RuntimeError, match="simulated interruption"):
+        train_model(data, config, 43, run)
+    first_state = torch.load(run / "last.pt", map_location="cpu", weights_only=False)
+    assert first_state["completed_epochs"] == 1
+    assert first_state["optimizer"]["state"]
+    monkeypatch.undo()
+    train_model(data, config, 43, run)
+    resumed_state = torch.load(run / "last.pt", map_location="cpu", weights_only=False)
+    assert resumed_state["completed_epochs"] == 2
+    assert resumed_state["best_auc"] > first_state["best_auc"]
+    assert len(resumed_state["history"]) == 2
+    assert resumed_state["history"][0] == first_state["history"][0]
+    changed_raw = config.to_dict()
+    changed_raw["name"] = "changed_protocol"
+    changed = ExperimentConfig.from_dict(changed_raw)
+    assert changed.config_hash() != config.config_hash()
+    with pytest.raises(ValueError, match="configuration changed"):
+        training_module.train_model(data, changed, 43, run)
 
 
 def test_end_to_end_evaluation_report_and_calibration_gate(prediction_frame, tmp_path):
