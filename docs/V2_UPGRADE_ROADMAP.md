@@ -38,6 +38,15 @@ Baseline: X-BONE headline recipe (Swin-T 320px, CVA fusion, MURA val AUC 0.8953,
 5.2 Target venue class: mid-tier engineering/medical imaging journal or strong conference (decide at Sprint 3 exit).
 5.3 Authorship per agreement doc.
 
+## V2.1 evaluation expansion — implemented 2026-11-30
+- Strict study-level prediction contract and observed-metadata subgroup/intersectional audits with bootstrap CIs, worst-group analysis, and explicit missing/non-estimable states.
+- Calibration suite: Brier, log loss, ECE/MCE, calibration regression, reliability diagrams, validation-only temperature scaling.
+- Deterministic noise robustness for generic predictors and direct multi-view MALLEUS checkpoints.
+- Shared-path ablations and baseline orchestration with per-seed and mean±SD tables.
+- Paired bootstrap, DeLong, exact McNemar, paired seed tests, Wilcoxon fallback, effect sizes, and Holm correction.
+- Reconciled CSV/JSON/Markdown/HTML reports and synthetic verification fixtures.
+- Implementation record: `docs/decisions/2026-11-30-evaluation-framework.md`. Clinical performance gates remain open until real-data runs complete.
+
 ## Constraints carried from the camera-ready audit
 - Never compare across training protocols (matched-protocol claims only).
 - Threshold selection always declared; frozen on held-out.

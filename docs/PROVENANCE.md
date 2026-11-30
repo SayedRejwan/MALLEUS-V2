@@ -13,6 +13,8 @@ Rule: every material input to this repository gets a line here. Nothing undocume
 | 2026-11-14 | GRAZPEDWRI-DX dataset citation (external eval target) | Ebner et al., Sci Data 2022, doi:10.1038/s41597-022-01328-z — open dataset; verify license + download before Sprint 3 use | clean: open license (verify on use) |
 | 2026-11-14 | MedGemma / SKELEX foundation-model comparison protocol | arXiv:2511.05600, arXiv:2602.03076 — cited methods; weights use subject to their licenses (check before Sprint 3 run) | pending license check |
 
+| 2026-11-30 | V2.1 evaluation, robustness, ablation, baseline, and statistical framework | Clean-room implementation from owner-approved build plan and this repository's specifications | clean: original implementation |
+
 **Clean-room rule:** implementations are written from specifications (this ledger + roadmap + paper text), never
 by copying files from other codebases. Any exception requires an Owner-signed ledger entry describing exactly
 what, from whom, and under what license.

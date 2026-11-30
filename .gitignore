@@ -15,6 +15,10 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+dist/
+build/
+*.egg-info/
+.ruff_cache/
 .pytest_cache/
 .mypy_cache/
 
