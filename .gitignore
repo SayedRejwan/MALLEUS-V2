@@ -2,6 +2,7 @@
 data/
 datasets/
 checkpoints/
+runs/
 results/
 outputs/
 weights/

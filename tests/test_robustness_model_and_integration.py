@@ -73,6 +73,7 @@ def _write_npz(path, leaked=False):
         splits=splits,
         study_ids=np.array([f"s{index}" for index in range(n)]),
         patient_ids=patients,
+        anatomy_labels=(np.arange(n) % 7),
     )
 
 
@@ -121,6 +122,35 @@ def test_training_and_inference_same_path(tmp_path):
     assert stress["brier"].notna().all()
     provenance = json.loads((tmp_path / "run" / "provenance.json").read_text())
     assert provenance["config_hash"] == config.config_hash()
+
+
+def test_cuda_amp_training_when_available(tmp_path):
+    if not torch.cuda.is_available():
+        pytest.skip("CUDA unavailable")
+    data = tmp_path / "studies.npz"
+    _write_npz(data)
+    config = ExperimentConfig(
+        name="cuda_smoke",
+        seeds=(43,),
+        model=ModelConfig(
+            backbone="resnet18", image_size=32, max_views=2, localization_head=False, typing_head=True
+        ),
+        training=TrainingConfig(
+            epochs=1,
+            batch_size=4,
+            gradient_accumulation=1,
+            warmup_epochs=0,
+            early_stopping_patience=1,
+            typing_weight=0.5,
+            localization_weight=0,
+            amp=True,
+            device="cuda",
+        ),
+    )
+    checkpoint = train_model(data, config, 43, tmp_path / "cuda_run")
+    assert checkpoint.exists()
+    history = json.loads((tmp_path / "cuda_run" / "history.json").read_text())
+    assert history[0]["gpu_memory_mib"] > 0
 
 
 def test_end_to_end_evaluation_report_and_calibration_gate(prediction_frame, tmp_path):

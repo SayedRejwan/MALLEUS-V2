@@ -36,6 +36,26 @@ uv pip install --python .venv/Scripts/python.exe -e ".[dev]"
 
 The CLI is also installed as `.venv\Scripts\malleus.exe`. The examples below use `python -m malleus.cli` so the interpreter is explicit.
 
+## One-command MURA training
+
+The `start` command checks the raw MURA installation, prepares `data\studies.npz` if missing, creates frozen patient-safe splits, writes memory-mapped 320 px study tensors, and runs seeds 43/44/45 on CUDA with AMP:
+
+```powershell
+Set-Location "F:\02_AI_ML_Projects\MALLEUS-V2"; .\.venv\Scripts\python.exe -m malleus.cli start
+```
+
+The default raw dataset location is `G:\Downloads\archive\MURA-v1.1`. Override it with `--mura-root "D:\path\MURA-v1.1"` if moved. Use `--seed 43` for one run. Completed seed directories are skipped by default; `--no-skip-completed` retrains them.
+
+Preprocessing and training both have live progress bars. Training displays epoch/batch progress, running loss, validation AUC, best score, early-stopping patience, and peak GPU memory in `history.json`. The first run also obtains the configured pretrained Swin-T weights. Test data is not used for model selection or validation predictions.
+
+To run only preprocessing:
+
+```powershell
+.\.venv\Scripts\python.exe -m malleus.cli prepare-mura
+```
+
+The prepared image array is float16 and memory-mapped from `data\studies_images\images.npy`; `data\studies.npz` stores labels and metadata. This avoids loading the full image collection into RAM. `data\studies_manifest.csv` and `dataset_provenance.json` record split and truncation details.
+
 ## Evaluate real study predictions
 
 Required prediction columns: `study_id,label,probability,model,seed,split`. Optional columns such as `sex,anatomy,site,age_band,scanner` can be embedded or joined from a separate metadata CSV/Parquet containing unique `study_id` records.
@@ -113,7 +133,7 @@ For another model, provide `study_id,image_path,label` in a manifest and a Pytho
 
 ## Train matched ablations and baselines
 
-The default configuration is `configs/malleus_full.yaml`. Pretrained weights are off by default to prevent unintended downloads; enable them deliberately after checking licenses and availability.
+The default configuration is `configs/malleus_full.yaml`. The MURA recipe uses pretrained Swin-T weights; baselines inherit this setting so matched runs use equivalent initialization when the backbone supports it. Check weight licenses before redistribution.
 
 ```powershell
 .venv\Scripts\python.exe -m malleus.cli train data\studies.npz configs\malleus_full.yaml `

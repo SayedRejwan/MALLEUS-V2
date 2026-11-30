@@ -12,6 +12,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import torch
+from rich.progress import BarColumn, Progress, TaskProgressColumn, TextColumn, TimeRemainingColumn
 from sklearn.metrics import roc_auc_score
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
@@ -28,12 +29,21 @@ class NPZStudyDataset(Dataset):
         required = {"images", "view_mask", "labels", "splits", "study_ids", "patient_ids"}
         if not required.issubset(archive.files):
             raise ValueError(f"NPZ requires arrays {sorted(required)}")
-        self.images = archive["images"].astype(np.float32)
+        image_value = archive["images"]
+        if image_value.ndim == 0 and image_value.dtype.kind in {"U", "S"}:
+            stored_path = Path(str(image_value.item()))
+            image_path = stored_path if stored_path.is_absolute() else Path(path).parent / stored_path
+            self.images = np.load(image_path, mmap_mode="r", allow_pickle=False)
+            self.image_path = image_path
+        else:
+            self.images = image_value
+            self.image_path = None
         self.view_mask = archive["view_mask"].astype(bool)
         self.labels = archive["labels"].astype(np.float32)
         self.splits = archive["splits"].astype(str)
         self.study_ids = archive["study_ids"].astype(str)
         self.patient_ids = archive["patient_ids"].astype(str)
+        self.anatomies = archive["anatomies"].astype(str) if "anatomies" in archive else None
         self.anatomy_labels = (
             archive["anatomy_labels"].astype(np.int64) if "anatomy_labels" in archive else None
         )
@@ -47,8 +57,12 @@ class NPZStudyDataset(Dataset):
             raise ValueError("All NPZ study arrays must have the same first dimension")
         if self.images.ndim != 5 or self.view_mask.shape != self.images.shape[:2]:
             raise ValueError("images must be N×V×C×H×W and view_mask N×V")
-        if not np.isin(self.labels, [0, 1]).all() or not np.isfinite(self.images).all():
-            raise ValueError("Invalid labels or nonfinite images")
+        if not np.isin(self.labels, [0, 1]).all():
+            raise ValueError("Invalid binary labels")
+        # Full memmaps are validated during preparation; checking all images here would read many GiB twice.
+        probe = np.asarray(self.images[: min(len(self.images), 4)])
+        if not np.isfinite(probe).all() or probe.min() < 0 or probe.max() > 1:
+            raise ValueError("Images must be finite and normalized to [0, 1]")
         if len(set(self.study_ids)) != n:
             raise ValueError("study_ids must be unique")
         patient_splits: dict[str, set[str]] = {}
@@ -68,7 +82,7 @@ class NPZStudyDataset(Dataset):
     def __getitem__(self, item: int) -> dict[str, Any]:
         index = self.indices[item]
         result: dict[str, Any] = {
-            "images": torch.from_numpy(self.images[index]),
+            "images": torch.from_numpy(np.asarray(self.images[index], dtype=np.float32)),
             "view_mask": torch.from_numpy(self.view_mask[index]),
             "label": torch.tensor(self.labels[index]),
             "study_id": self.study_ids[index],
@@ -149,13 +163,23 @@ def train_model(data_path: str | Path, config: ExperimentConfig, seed: int, outp
         raise ValueError("Typing loss is active but anatomy_labels are absent")
     if config.training.localization_weight > 0 and train_data.boxes is None:
         raise ValueError("Localization loss is active but boxes are absent")
-    generator = torch.Generator().manual_seed(seed)
-    train_loader = DataLoader(
-        train_data, batch_size=config.training.batch_size, shuffle=True, generator=generator
-    )
-    validation_loader = DataLoader(validation_data, batch_size=config.training.batch_size)
-    model = MultiViewFractureModel(config.model)
     device = _resolve_device(config.training.device)
+    print(
+        f"Training {config.name} seed={seed} on {device}"
+        + (f" ({torch.cuda.get_device_name(0)})" if device.type == "cuda" else "")
+    )
+    print(f"Studies: train={len(train_data)} validation={len(validation_data)}")
+    generator = torch.Generator().manual_seed(seed)
+    loader_options = {"pin_memory": device.type == "cuda", "num_workers": 0}
+    train_loader = DataLoader(
+        train_data,
+        batch_size=config.training.batch_size,
+        shuffle=True,
+        generator=generator,
+        **loader_options,
+    )
+    validation_loader = DataLoader(validation_data, batch_size=config.training.batch_size, **loader_options)
+    model = MultiViewFractureModel(config.model)
     model.to(device)
     ema_model = copy.deepcopy(model).eval() if config.model.ema else None
     if ema_model is not None:
@@ -166,6 +190,8 @@ def train_model(data_path: str | Path, config: ExperimentConfig, seed: int, outp
     )
     total_epochs = config.training.epochs
     warmup = min(config.training.warmup_epochs, max(0, total_epochs - 1))
+    use_amp = bool(config.training.amp and device.type == "cuda")
+    scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
     def lr_factor(epoch: int) -> float:
         if warmup and epoch < warmup:
@@ -178,87 +204,121 @@ def train_model(data_path: str | Path, config: ExperimentConfig, seed: int, outp
     stale_epochs = 0
     history = []
     checkpoint = output / "best.pt"
-    for epoch in range(total_epochs):
-        model.train()
-        running_loss = 0.0
-        optimizer.zero_grad(set_to_none=True)
-        for step, batch in enumerate(train_loader):
-            images = batch["images"].to(device)
-            mask = batch["view_mask"].to(device)
-            labels = batch["label"].to(device)
-            outputs = model(images, mask)
-            losses = [
-                config.training.classification_weight
-                * focal_loss(
-                    outputs["logits"], labels, config.training.focal_alpha, config.training.focal_gamma
-                )
-            ]
-            if config.training.localization_weight > 0:
-                if "boxes" not in outputs:
-                    raise ValueError("Localization weight is active but the localization head is disabled")
-                box_loss = nn.functional.smooth_l1_loss(
-                    outputs["boxes"], batch["boxes"].to(device), reduction="none"
-                ).mean(-1)
-                box_mask = batch.get("box_mask", mask).to(device)
-                losses.append(
-                    config.training.localization_weight
-                    * (box_loss * box_mask).sum()
-                    / box_mask.sum().clamp_min(1)
-                )
-            if config.training.typing_weight > 0:
-                if "anatomy_logits" not in outputs:
-                    raise ValueError("Typing weight is active but the typing head is disabled")
-                losses.append(
-                    config.training.typing_weight
-                    * nn.functional.cross_entropy(
-                        outputs["anatomy_logits"], batch["anatomy_label"].to(device)
-                    )
-                )
-            if config.model.pcgrad and len(losses) > 1:
-                _pcgrad(losses, list(model.parameters()))
-                for parameter in model.parameters():
-                    if parameter.grad is not None:
-                        parameter.grad /= config.training.gradient_accumulation
-            else:
-                (sum(losses) / config.training.gradient_accumulation).backward()
-            running_loss += float(sum(losses).detach())
-            if (step + 1) % config.training.gradient_accumulation == 0 or step + 1 == len(train_loader):
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
-                optimizer.step()
-                optimizer.zero_grad(set_to_none=True)
-                if ema_model is not None:
-                    with torch.no_grad():
-                        for ema_parameter, parameter in zip(ema_model.parameters(), model.parameters()):
-                            ema_parameter.lerp_(parameter, 1 - config.training.ema_decay)
-                        for ema_buffer, buffer in zip(ema_model.buffers(), model.buffers()):
-                            ema_buffer.copy_(buffer)
-        scheduler.step()
-        evaluation_model = ema_model or model
-        val_prob, val_labels = _predict_loader(evaluation_model, validation_loader, device)
-        val_auc = roc_auc_score(val_labels, val_prob) if len(np.unique(val_labels)) == 2 else 0.5
-        record = {
-            "epoch": epoch + 1,
-            "train_loss": running_loss / len(train_loader),
-            "validation_auc": float(val_auc),
-        }
-        history.append(record)
-        (output / "history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
-        if val_auc > best_auc + config.training.min_delta:
-            best_auc = val_auc
-            stale_epochs = 0
-            torch.save(
-                {
-                    "model": evaluation_model.state_dict(),
-                    "config": config.to_dict(),
-                    "seed": seed,
-                    "validation_auc": val_auc,
-                },
-                checkpoint,
+    with Progress(
+        TextColumn("{task.description}"),
+        BarColumn(),
+        TaskProgressColumn(),
+        TextColumn("{task.completed}/{task.total}"),
+        TimeRemainingColumn(),
+    ) as progress:
+        epoch_task = progress.add_task(f"Epochs [{config.name} seed {seed}]", total=total_epochs)
+        for epoch in range(total_epochs):
+            model.train()
+            running_loss = 0.0
+            optimizer.zero_grad(set_to_none=True)
+            batch_task = progress.add_task(
+                f"Epoch {epoch + 1}/{total_epochs} loss=--", total=len(train_loader)
             )
-        else:
-            stale_epochs += 1
-        if stale_epochs >= config.training.early_stopping_patience:
-            break
+            for step, batch in enumerate(train_loader):
+                images = batch["images"].to(device, non_blocking=True)
+                mask = batch["view_mask"].to(device, non_blocking=True)
+                labels = batch["label"].to(device, non_blocking=True)
+                with torch.autocast(device_type=device.type, enabled=use_amp):
+                    outputs = model(images, mask)
+                    losses = [
+                        config.training.classification_weight
+                        * focal_loss(
+                            outputs["logits"],
+                            labels,
+                            config.training.focal_alpha,
+                            config.training.focal_gamma,
+                        )
+                    ]
+                    if config.training.localization_weight > 0:
+                        if "boxes" not in outputs:
+                            raise ValueError(
+                                "Localization weight is active but the localization head is disabled"
+                            )
+                        box_loss = nn.functional.smooth_l1_loss(
+                            outputs["boxes"], batch["boxes"].to(device), reduction="none"
+                        ).mean(-1)
+                        box_mask = batch.get("box_mask", mask).to(device)
+                        losses.append(
+                            config.training.localization_weight
+                            * (box_loss * box_mask).sum()
+                            / box_mask.sum().clamp_min(1)
+                        )
+                    if config.training.typing_weight > 0:
+                        if "anatomy_logits" not in outputs:
+                            raise ValueError("Typing weight is active but the typing head is disabled")
+                        losses.append(
+                            config.training.typing_weight
+                            * nn.functional.cross_entropy(
+                                outputs["anatomy_logits"], batch["anatomy_label"].to(device)
+                            )
+                        )
+                if config.model.pcgrad and len(losses) > 1:
+                    _pcgrad([scaler.scale(loss) for loss in losses], list(model.parameters()))
+                    for parameter in model.parameters():
+                        if parameter.grad is not None:
+                            parameter.grad /= config.training.gradient_accumulation
+                else:
+                    scaler.scale(sum(losses) / config.training.gradient_accumulation).backward()
+                running_loss += float(sum(losses).detach())
+                if (step + 1) % config.training.gradient_accumulation == 0 or step + 1 == len(train_loader):
+                    scaler.unscale_(optimizer)
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+                    scaler.step(optimizer)
+                    scaler.update()
+                    optimizer.zero_grad(set_to_none=True)
+                    if ema_model is not None:
+                        with torch.no_grad():
+                            for ema_parameter, parameter in zip(ema_model.parameters(), model.parameters()):
+                                ema_parameter.lerp_(parameter, 1 - config.training.ema_decay)
+                            for ema_buffer, buffer in zip(ema_model.buffers(), model.buffers()):
+                                ema_buffer.copy_(buffer)
+                progress.update(
+                    batch_task,
+                    advance=1,
+                    description=f"Epoch {epoch + 1}/{total_epochs} loss={running_loss / (step + 1):.4f}",
+                )
+            progress.remove_task(batch_task)
+            scheduler.step()
+            evaluation_model = ema_model or model
+            val_prob, val_labels = _predict_loader(evaluation_model, validation_loader, device)
+            val_auc = roc_auc_score(val_labels, val_prob) if len(np.unique(val_labels)) == 2 else 0.5
+            record = {
+                "epoch": epoch + 1,
+                "train_loss": running_loss / len(train_loader),
+                "validation_auc": float(val_auc),
+                "lr": float(optimizer.param_groups[0]["lr"]),
+                "gpu_memory_mib": float(torch.cuda.max_memory_allocated() / 1024**2)
+                if device.type == "cuda"
+                else 0.0,
+            }
+            history.append(record)
+            (output / "history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
+            if val_auc > best_auc + config.training.min_delta:
+                best_auc = val_auc
+                stale_epochs = 0
+                torch.save(
+                    {
+                        "model": evaluation_model.state_dict(),
+                        "config": config.to_dict(),
+                        "seed": seed,
+                        "validation_auc": val_auc,
+                    },
+                    checkpoint,
+                )
+            else:
+                stale_epochs += 1
+            progress.advance(epoch_task)
+            progress.console.print(
+                f"Epoch {epoch + 1}/{total_epochs}: loss={record['train_loss']:.5f} "
+                f"val_AUC={val_auc:.5f} best={best_auc:.5f} patience={stale_epochs}/{config.training.early_stopping_patience}"
+            )
+            if stale_epochs >= config.training.early_stopping_patience:
+                break
     return checkpoint
 
 
@@ -290,7 +350,7 @@ def predict_studies(
     resolved = _resolve_device(device)
     model.to(resolved)
     probabilities, labels = _predict_loader(model, loader, resolved)
-    return pd.DataFrame(
+    result = pd.DataFrame(
         {
             "study_id": dataset.study_ids[dataset.indices],
             "label": labels.astype(int),
@@ -300,6 +360,9 @@ def predict_studies(
             "split": split,
         }
     )
+    if dataset.anatomies is not None:
+        result["anatomy"] = dataset.anatomies[dataset.indices]
+    return result
 
 
 def run_ablations(

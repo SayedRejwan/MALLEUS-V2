@@ -14,6 +14,7 @@ Rule: every material input to this repository gets a line here. Nothing undocume
 | 2026-11-14 | MedGemma / SKELEX foundation-model comparison protocol | arXiv:2511.05600, arXiv:2602.03076 — cited methods; weights use subject to their licenses (check before Sprint 3 run) | pending license check |
 
 | 2026-11-30 | V2.1 evaluation, robustness, ablation, baseline, and statistical framework | Clean-room implementation from owner-approved build plan and this repository's specifications | clean: original implementation |
+| 2026-11-30 | MURA preprocessing, memory-mapped study loader, CUDA/AMP training orchestration, and progress reporting | Clean-room implementation against the public MURA manifests and owner-approved training workflow | clean: original implementation |
 
 **Clean-room rule:** implementations are written from specifications (this ledger + roadmap + paper text), never
 by copying files from other codebases. Any exception requires an Owner-signed ledger entry describing exactly

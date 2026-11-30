@@ -56,6 +56,7 @@ class TrainingConfig:
     warmup_epochs: int = 5
     early_stopping_patience: int = 7
     min_delta: float = 0.001
+    amp: bool = True
     device: str = "auto"
 
 

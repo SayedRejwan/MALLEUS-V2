@@ -11,6 +11,7 @@ from malleus.analysis import analyze_prediction_runs, save_run_analysis
 from malleus.config import ABLATION_VARIANTS, EvaluationConfig, ExperimentConfig
 from malleus.evaluation import evaluate_run
 from malleus.metrics import metrics_with_intervals
+from malleus.mura import prepare_mura
 from malleus.predictions import load_predictions
 from malleus.reporting import plot_robustness, save_json, write_html_report
 from malleus.robustness import (
@@ -216,6 +217,60 @@ def robustness_model(
     )
     write_html_report(output)
     typer.echo(summary.to_string(index=False))
+
+
+@app.command("prepare-mura")
+def prepare_mura_command(
+    mura_root: Path = typer.Option(Path(r"G:\Downloads\archive\MURA-v1.1"), "--mura-root"),
+    data: Path = typer.Option(Path(r"data\studies.npz"), "--data"),
+    image_size: int = typer.Option(320),
+    max_views: int = typer.Option(4),
+    test_fraction: float = typer.Option(0.10),
+    seed: int = typer.Option(43),
+    force: bool = typer.Option(False),
+) -> None:
+    prepare_mura(mura_root, data, image_size, max_views, test_fraction, seed, force)
+
+
+@app.command()
+def start(
+    mura_root: Path = typer.Option(Path(r"G:\Downloads\archive\MURA-v1.1"), "--mura-root"),
+    data: Path = typer.Option(Path(r"data\studies.npz"), "--data"),
+    config: Path = typer.Option(Path(r"configs\malleus_full.yaml"), "--config"),
+    output: Path = typer.Option(Path(r"runs\malleus_full"), "--output"),
+    seed: int | None = typer.Option(None, help="Run one seed; default runs every seed in the config."),
+    force_prepare: bool = typer.Option(False),
+    skip_completed: bool = typer.Option(True),
+) -> None:
+    """Prepare MURA if needed, then train all configured seeds with live progress."""
+    settings = ExperimentConfig.load(config)
+    prepare_mura(
+        mura_root,
+        data,
+        image_size=settings.model.image_size,
+        max_views=settings.model.max_views,
+        seed=settings.seeds[0],
+        force=force_prepare,
+    )
+    seeds = (seed,) if seed is not None else settings.seeds
+    prediction_files = []
+    for current_seed in seeds:
+        run_output = output / f"seed_{current_seed}"
+        prediction_file = run_output / "validation_predictions.csv"
+        if skip_completed and (run_output / "best.pt").exists() and prediction_file.exists():
+            typer.echo(f"Skipping completed seed {current_seed}: {run_output / 'best.pt'}")
+        else:
+            checkpoint = train_model(data, settings, current_seed, run_output)
+            predictions = predict_studies(data, checkpoint, "validation", settings.training.device)
+            predictions.to_csv(prediction_file, index=False)
+            typer.echo(f"Seed {current_seed} checkpoint: {checkpoint}")
+        prediction_files.append(prediction_file)
+    combined = pd.concat([pd.read_csv(path) for path in prediction_files], ignore_index=True)
+    output.mkdir(parents=True, exist_ok=True)
+    combined.to_csv(output / "all_validation_predictions.csv", index=False)
+    typer.echo(
+        f"Training complete. Combined validation predictions: {output / 'all_validation_predictions.csv'}"
+    )
 
 
 @app.command()

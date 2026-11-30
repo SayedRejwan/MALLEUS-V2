@@ -30,7 +30,7 @@ Optional observed metadata: `sex`, `anatomy`, `site`, `age_band`, `scanner`, or 
 
 ## Study tensor schema for training/ablations
 
-NPZ arrays: `images` N×V×C×H×W, `view_mask` N×V, `labels` N, `splits` N, `study_ids` N, and `patient_ids` N. Optional supervised arrays: `anatomy_labels` N, `boxes` N×V×4, `box_mask` N×V. Boxes use normalized `[x_min, y_min, x_max, y_max]`. Splits are patient-safe and frozen; the loader rejects any patient appearing in multiple splits.
+NPZ arrays support inline `images` N×V×C×H×W or a scalar relative path to a memory-mapped `.npy` image array. Images are normalized to [0,1]. Other arrays are `view_mask` N×V, `labels` N, `splits` N, `study_ids` N, and `patient_ids` N. Optional supervised arrays are `anatomy_labels` N, `anatomies` N, `boxes` N×V×4, and `box_mask` N×V. Boxes use normalized `[x_min, y_min, x_max, y_max]`. Splits are patient-safe and frozen; the loader rejects any patient appearing in multiple splits.
 
 ## Statistical interpretation
 
