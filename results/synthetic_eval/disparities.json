@@ -1,0 +1,206 @@
+{
+  "interpretation": "Descriptive subgroup disparities only; not an EEOC or legal fairness determination.",
+  "groups": [
+    {
+      "group_column": "anatomy",
+      "n_groups": 4,
+      "roc_auc": {
+        "higher_is_better": true,
+        "min": 0.6887755102040817,
+        "max": 0.989795918367347,
+        "absolute_gap": 0.30102040816326536,
+        "min_max_ratio": 0.6958762886597938,
+        "worst_group": "HAND",
+        "best_group": "SHOULDER"
+      },
+      "pr_auc": {
+        "higher_is_better": true,
+        "min": 0.6569852582181197,
+        "max": 0.9910714285714285,
+        "absolute_gap": 0.3340861703533088,
+        "min_max_ratio": 0.6629040443281929,
+        "worst_group": "HAND",
+        "best_group": "SHOULDER"
+      },
+      "f1": {
+        "higher_is_better": true,
+        "min": 0.6666666666666666,
+        "max": 0.9629629629629629,
+        "absolute_gap": 0.2962962962962963,
+        "min_max_ratio": 0.6923076923076923,
+        "worst_group": "HAND",
+        "best_group": "SHOULDER"
+      },
+      "sensitivity": {
+        "higher_is_better": true,
+        "min": 0.7142857142857143,
+        "max": 0.9375,
+        "absolute_gap": 0.2232142857142857,
+        "min_max_ratio": 0.761904761904762,
+        "worst_group": "HAND",
+        "best_group": "ELBOW"
+      },
+      "specificity": {
+        "higher_is_better": true,
+        "min": 0.5714285714285714,
+        "max": 1.0,
+        "absolute_gap": 0.4285714285714286,
+        "min_max_ratio": 0.5714285714285714,
+        "worst_group": "HAND",
+        "best_group": "SHOULDER"
+      },
+      "brier": {
+        "higher_is_better": false,
+        "min": 0.04083309074606969,
+        "max": 0.25251172062361943,
+        "absolute_gap": 0.21167862987754973,
+        "min_max_ratio": 0.16170770467693785,
+        "worst_group": "HAND",
+        "best_group": "SHOULDER"
+      },
+      "ece": {
+        "higher_is_better": false,
+        "min": 0.09101575086846395,
+        "max": 0.286525296381334,
+        "absolute_gap": 0.19550954551287006,
+        "min_max_ratio": 0.3176534568428886,
+        "worst_group": "HAND",
+        "best_group": "ELBOW"
+      }
+    },
+    {
+      "group_column": "sex",
+      "n_groups": 2,
+      "roc_auc": {
+        "higher_is_better": true,
+        "min": 0.9188888888888889,
+        "max": 0.9299999999999999,
+        "absolute_gap": 0.011111111111111072,
+        "min_max_ratio": 0.9880525686977301,
+        "worst_group": "female",
+        "best_group": "male"
+      },
+      "pr_auc": {
+        "higher_is_better": true,
+        "min": 0.9106680347300247,
+        "max": 0.9282652917643626,
+        "absolute_gap": 0.0175972570343379,
+        "min_max_ratio": 0.9810428579087659,
+        "worst_group": "female",
+        "best_group": "male"
+      },
+      "f1": {
+        "higher_is_better": true,
+        "min": 0.8421052631578947,
+        "max": 0.84375,
+        "absolute_gap": 0.00164473684210531,
+        "min_max_ratio": 0.9980506822612085,
+        "worst_group": "male",
+        "best_group": "female"
+      },
+      "sensitivity": {
+        "higher_is_better": true,
+        "min": 0.8,
+        "max": 0.9,
+        "absolute_gap": 0.09999999999999998,
+        "min_max_ratio": 0.888888888888889,
+        "worst_group": "male",
+        "best_group": "female"
+      },
+      "specificity": {
+        "higher_is_better": true,
+        "min": 0.7666666666666667,
+        "max": 0.9,
+        "absolute_gap": 0.1333333333333333,
+        "min_max_ratio": 0.8518518518518519,
+        "worst_group": "female",
+        "best_group": "male"
+      },
+      "brier": {
+        "higher_is_better": false,
+        "min": 0.1090837196614163,
+        "max": 0.11740293929501311,
+        "absolute_gap": 0.008319219633596803,
+        "min_max_ratio": 0.9291395966442368,
+        "worst_group": "female",
+        "best_group": "male"
+      },
+      "ece": {
+        "higher_is_better": false,
+        "min": 0.0875080385669326,
+        "max": 0.08976226363909394,
+        "absolute_gap": 0.002254225072161345,
+        "min_max_ratio": 0.974886717638663,
+        "worst_group": "male",
+        "best_group": "female"
+      }
+    },
+    {
+      "group_column": "sex \u00d7 anatomy",
+      "n_groups": 8,
+      "roc_auc": {
+        "higher_is_better": true,
+        "min": 0.5510204081632653,
+        "max": 1.0,
+        "absolute_gap": 0.44897959183673475,
+        "min_max_ratio": 0.5510204081632653,
+        "worst_group": "female \u00d7 HAND",
+        "best_group": "female \u00d7 ELBOW"
+      },
+      "pr_auc": {
+        "higher_is_better": true,
+        "min": 0.544130869130869,
+        "max": 1.0,
+        "absolute_gap": 0.45586913086913095,
+        "min_max_ratio": 0.544130869130869,
+        "worst_group": "female \u00d7 HAND",
+        "best_group": "female \u00d7 ELBOW"
+      },
+      "f1": {
+        "higher_is_better": true,
+        "min": 0.5882352941176471,
+        "max": 1.0,
+        "absolute_gap": 0.4117647058823529,
+        "min_max_ratio": 0.5882352941176471,
+        "worst_group": "female \u00d7 HAND",
+        "best_group": "female \u00d7 SHOULDER"
+      },
+      "sensitivity": {
+        "higher_is_better": true,
+        "min": 0.7142857142857143,
+        "max": 1.0,
+        "absolute_gap": 0.2857142857142857,
+        "min_max_ratio": 0.7142857142857143,
+        "worst_group": "female \u00d7 HAND",
+        "best_group": "female \u00d7 ELBOW"
+      },
+      "specificity": {
+        "higher_is_better": true,
+        "min": 0.2857142857142857,
+        "max": 1.0,
+        "absolute_gap": 0.7142857142857143,
+        "min_max_ratio": 0.2857142857142857,
+        "worst_group": "female \u00d7 HAND",
+        "best_group": "female \u00d7 SHOULDER"
+      },
+      "brier": {
+        "higher_is_better": false,
+        "min": 0.016548442135481255,
+        "max": 0.33222842099118266,
+        "absolute_gap": 0.3156799788557014,
+        "min_max_ratio": 0.04981043489930818,
+        "worst_group": "female \u00d7 HAND",
+        "best_group": "female \u00d7 SHOULDER"
+      },
+      "ece": {
+        "higher_is_better": false,
+        "min": 0.04218268459755012,
+        "max": 0.4092483054429912,
+        "absolute_gap": 0.36706562084544103,
+        "min_max_ratio": 0.10307357180597104,
+        "worst_group": "female \u00d7 HAND",
+        "best_group": "female \u00d7 WRIST"
+      }
+    }
+  ]
+}

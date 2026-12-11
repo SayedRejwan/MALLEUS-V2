@@ -1,0 +1,10 @@
+{
+  "model": "xbone_v1_headline",
+  "seed": 43,
+  "split": "validation",
+  "threshold": 0.5,
+  "threshold_origin": "externally supplied and frozen; no test-set optimization",
+  "calibration": "none",
+  "subgroup_policy": "observed metadata only; no demographic inference",
+  "git_commit": "fa8a6f2e18ae2c7b941ae562fa9ebd23ad5ebff7"
+}

@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset='utf-8'><title>MALLEUS-V2 Evaluation</title>
+<style>body{font:15px system-ui;max-width:1200px;margin:2rem auto;padding:0 1rem;color:#172526}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px;border-bottom:1px solid #ddd;text-align:right}th:first-child,td:first-child{text-align:left}img{max-width:48%;margin:1%}figure{display:inline-block;margin:0}h1,h2{color:#0b6e69}</style></head>
+<body><h1>MALLEUS-V2 evaluation report</h1><p>Generated from reconciled study-level predictions. Empty cells indicate unavailable or non-estimable metrics.</p><h2>Per Seed Metrics</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>seed</th>
+      <th>roc_auc</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>malleus_full</td>
+      <td>43</td>
+      <td>0.920833</td>
+    </tr>
+    <tr>
+      <td>malleus_full</td>
+      <td>44</td>
+      <td>0.921944</td>
+    </tr>
+    <tr>
+      <td>malleus_full</td>
+      <td>45</td>
+      <td>0.921667</td>
+    </tr>
+    <tr>
+      <td>resnet18_cva2</td>
+      <td>43</td>
+      <td>0.920000</td>
+    </tr>
+    <tr>
+      <td>resnet18_cva2</td>
+      <td>44</td>
+      <td>0.923889</td>
+    </tr>
+    <tr>
+      <td>resnet18_cva2</td>
+      <td>45</td>
+      <td>0.920833</td>
+    </tr>
+  </tbody>
+</table><h2>Seed Comparisons</h2><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model_a</th>
+      <th>model_b</th>
+      <th>metric</th>
+      <th>n_matched_seeds</th>
+      <th>mean_a</th>
+      <th>mean_b</th>
+      <th>mean_difference</th>
+      <th>paired_t_statistic</th>
+      <th>paired_t_p</th>
+      <th>shapiro_p</th>
+      <th>wilcoxon_p</th>
+      <th>selected_test</th>
+      <th>selected_p</th>
+      <th>selection_reason</th>
+      <th>cohens_dz</th>
+      <th>warning</th>
+      <th>selected_p_holm</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>malleus_full</td>
+      <td>resnet18_cva2</td>
+      <td>roc_auc</td>
+      <td>3</td>
+      <td>0.921481</td>
+      <td>0.921574</td>
+      <td>-0.000093</td>
+      <td>-0.1</td>
+      <td>0.929465</td>
+      <td>6.605827e-14</td>
+      <td>1.0</td>
+      <td>wilcoxon</td>
+      <td>1.0</td>
+      <td>Fewer than five seed pairs: Wilcoxon selected because normality is not reliably diagnosable</td>
+      <td>-0.057735</td>
+      <td>Seed-level inference has low power with few seeds; report effect sizes and study-level paired CIs together.</td>
+      <td>1.0</td>
+    </tr>
+  </tbody>
+</table></body></html>

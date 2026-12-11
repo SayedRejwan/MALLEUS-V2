@@ -1,0 +1,35 @@
+# --- data / weights / outputs (never commit) ---
+data/
+datasets/
+checkpoints/
+runs/
+results/
+outputs/
+weights/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# --- python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# --- product runtime ---
+*.dicom
+*.dcm
+app_logs/
+
+# --- os / ide ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

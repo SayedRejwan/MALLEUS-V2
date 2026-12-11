@@ -1,0 +1,6 @@
+{
+  "predictor": "examples.synthetic_demo:mean_predictor",
+  "seed": 43,
+  "threshold": 0.5,
+  "data": "results\\synthetic_input\\image_manifest.csv"
+}

@@ -1,0 +1,1325 @@
+{
+  "package": "MALLEUS_V2_DELIVERY_HANDOVER",
+  "version": "2.1.0",
+  "git_commit": "fa8a6f2e18ae2c7b941ae562fa9ebd23ad5ebff7",
+  "generated_utc": "2026-12-01T14:40:41.566090+00:00",
+  "total_files": 263,
+  "total_logical_bytes": 246343066,
+  "files": [
+    {
+      "path": "00_START_HERE_HANDOVER.md",
+      "size_bytes": 7444,
+      "sha256": "4b664f50ed2af265d233eea692e5495010485f1b9038ce0c784d83c6d9d81dcc"
+    },
+    {
+      "path": "01_codebase/.gitignore",
+      "size_bytes": 367,
+      "sha256": "b0a5944f54d50bf2275004e82c7e5fb4480713320e99e13e6d1e760bb9244e42"
+    },
+    {
+      "path": "01_codebase/configs/malleus_full.yaml",
+      "size_bytes": 821,
+      "sha256": "7454e8b36184c8f342c1da03b6f6d77a139983b0c48c598608fac93b87da7696"
+    },
+    {
+      "path": "01_codebase/CONTRIBUTION_AGREEMENT.md",
+      "size_bytes": 1577,
+      "sha256": "5a30a98d5f377d6fa86dd4a4efff5b6607ad42b83b9a9b9a1fc1ad30c2b24ad6"
+    },
+    {
+      "path": "01_codebase/docs/decisions/2026-11-30-evaluation-framework.md",
+      "size_bytes": 3170,
+      "sha256": "5a5b0223cad7cd2a41ab1cf56f71a889bd8b1fb0dffcfd15df492fb58183f317"
+    },
+    {
+      "path": "01_codebase/docs/EVALUATION_PROTOCOL.md",
+      "size_bytes": 2990,
+      "sha256": "1d92f0daa8e218f222939aa0d7bf2f9d6f6618d10ecacd0c2913fef631e43e64"
+    },
+    {
+      "path": "01_codebase/docs/PROVENANCE.md",
+      "size_bytes": 2506,
+      "sha256": "ce64415f7c8b6c86a17886136ed93b365a71ffcfef25cf5c5bc32d0ded038d49"
+    },
+    {
+      "path": "01_codebase/docs/research/BUILD_HISTORY.md",
+      "size_bytes": 700,
+      "sha256": "e17a76b119ced95462147e248471fb7fb503501cb3a699dca6de4fd4f8fc1b1b"
+    },
+    {
+      "path": "01_codebase/docs/research/DEVELOPMENT_BLUEPRINT.md",
+      "size_bytes": 12725,
+      "sha256": "b8d11675b607ecb83845b6eb9bd1f22ec412b0029f371fca6efeb9c69c3f1176"
+    },
+    {
+      "path": "01_codebase/docs/research/EXECUTIVE_BRIEFING.md",
+      "size_bytes": 9719,
+      "sha256": "17306c26735a7800fa095f2e2aecb22a5e19cdb00aee4dc38fe395155bb1ab16"
+    },
+    {
+      "path": "01_codebase/docs/research/GAP_ANALYSIS_AND_V2_TARGETS.md",
+      "size_bytes": 6181,
+      "sha256": "5a0edffe51c2499614ef49ef9d0af5d568b8fb0836a6b3efa448bbe9c2e55074"
+    },
+    {
+      "path": "01_codebase/docs/research/SOTA_LANDSCAPE_2026.md",
+      "size_bytes": 12952,
+      "sha256": "043e693ddbd64c73f8c6f54e2baaf6638ad2f63e41c4565116494f434d38f5e6"
+    },
+    {
+      "path": "01_codebase/docs/V2_UPGRADE_ROADMAP.md",
+      "size_bytes": 4414,
+      "sha256": "f2aad7b06d2dbd83fa20291d41d34a60a49dd93003fb1272c7e73dc9dca2cf1a"
+    },
+    {
+      "path": "01_codebase/examples/synthetic_demo.py",
+      "size_bytes": 3133,
+      "sha256": "9cf5a88bd3956a157ce6a04aa6c58ab583aa249b387e60c367bd0785a56be0b0"
+    },
+    {
+      "path": "01_codebase/pyproject.toml",
+      "size_bytes": 1069,
+      "sha256": "d6f7faa02bd1ae0102772a810aa27119405f8a99cb48c4752cb71180bcc60a6e"
+    },
+    {
+      "path": "01_codebase/README.md",
+      "size_bytes": 12264,
+      "sha256": "481306a4e9d29876beeec88f5c300af5c4aef811a15fc579a994c35a9d1f8d1e"
+    },
+    {
+      "path": "01_codebase/src/malleus/__init__.py",
+      "size_bytes": 417,
+      "sha256": "5df9d900e691b7035c6046d48eaea762951587057459ff0586b03a4dae6b33fa"
+    },
+    {
+      "path": "01_codebase/src/malleus/analysis.py",
+      "size_bytes": 3712,
+      "sha256": "148dcc2ae4ff7409c4dd48b4c23925d14c9587ce9e84173c554b98d9db79e79d"
+    },
+    {
+      "path": "01_codebase/src/malleus/calibration.py",
+      "size_bytes": 2532,
+      "sha256": "57d2910ef6172eb02c19a31d0870f06a8e798fce0f523e10acd2a0c588b0ad0f"
+    },
+    {
+      "path": "01_codebase/src/malleus/cli.py",
+      "size_bytes": 14445,
+      "sha256": "d4238f3008e5969d5ab4ca36c3c9060f5906ab6fe611f896181244cb61c1d57d"
+    },
+    {
+      "path": "01_codebase/src/malleus/config.py",
+      "size_bytes": 6616,
+      "sha256": "be7ceb9a54463a1b12002b300f02480597c253465f1e99534b6cfbf9dfdf6b1a"
+    },
+    {
+      "path": "01_codebase/src/malleus/evaluation.py",
+      "size_bytes": 4375,
+      "sha256": "06373dde09e3a91487eea34b439d8a5ba16f16b5686b63c712f2fe8564823875"
+    },
+    {
+      "path": "01_codebase/src/malleus/metrics.py",
+      "size_bytes": 8056,
+      "sha256": "4792bde664c347d08b900d57bf4fca1aad9aa149f2febe936f6e404d2e1ae7c4"
+    },
+    {
+      "path": "01_codebase/src/malleus/models.py",
+      "size_bytes": 5898,
+      "sha256": "654ef53b0da99194b3298c210e0abed113426816f61a91509e6189598aa6a333"
+    },
+    {
+      "path": "01_codebase/src/malleus/mura.py",
+      "size_bytes": 10397,
+      "sha256": "2b9747c2666d43bac78f32d54f0e4824fcdbdda5ccfc6666e02f796f510c730c"
+    },
+    {
+      "path": "01_codebase/src/malleus/predictions.py",
+      "size_bytes": 5137,
+      "sha256": "ab43825f02d6c29f23d0127875eaf65f7607c0a55f65699da912c32b4d55ad75"
+    },
+    {
+      "path": "01_codebase/src/malleus/reporting.py",
+      "size_bytes": 8991,
+      "sha256": "e2390a9d4539b28a82b169cbef6adb1a8909a63aba74bd0437ae8578b350568f"
+    },
+    {
+      "path": "01_codebase/src/malleus/robustness.py",
+      "size_bytes": 7052,
+      "sha256": "907357f48982155c49085330055aab67b67ffada119f131edd3d9bb296d9b30a"
+    },
+    {
+      "path": "01_codebase/src/malleus/robustness_model.py",
+      "size_bytes": 5030,
+      "sha256": "6ff32c81d240c701a5d0dd371854e9941f54df8b3d7de7aecd5c6073099812b2"
+    },
+    {
+      "path": "01_codebase/src/malleus/statistics.py",
+      "size_bytes": 11152,
+      "sha256": "69e147578faedbf71ddc763a1f7be080841232298651cd0f352781464f4f7257"
+    },
+    {
+      "path": "01_codebase/src/malleus/subgroups.py",
+      "size_bytes": 5620,
+      "sha256": "0b04be310169475f45e3c4179c38524d74b2ae05cbcbdb3b6dfba43d023befd6"
+    },
+    {
+      "path": "01_codebase/src/malleus/training.py",
+      "size_bytes": 22601,
+      "sha256": "57504dbaac4876b7cccbad3f3d66a4058ba6a45b41af040583ed8c249cdf230e"
+    },
+    {
+      "path": "01_codebase/tests/conftest.py",
+      "size_bytes": 1312,
+      "sha256": "32d7bf47a2118af1ae9bde1682268a2a99edb576b97bb43bd18b7c38712da155"
+    },
+    {
+      "path": "01_codebase/tests/test_analysis.py",
+      "size_bytes": 1315,
+      "sha256": "afaf2133d692638d9440fe62fd36a2e2316e7b2e2fbade88ab39c89fad7e8efb"
+    },
+    {
+      "path": "01_codebase/tests/test_metrics_and_subgroups.py",
+      "size_bytes": 6490,
+      "sha256": "83cf57c0ca4426295df21bcb100681e339481feaa5455168a81179801dd70967"
+    },
+    {
+      "path": "01_codebase/tests/test_mura.py",
+      "size_bytes": 2506,
+      "sha256": "7b26db9fe1f7cc230e9db977630736a0c4456c7c6aa3d7031b17729bf08d2bf7"
+    },
+    {
+      "path": "01_codebase/tests/test_robustness_model_and_integration.py",
+      "size_bytes": 8964,
+      "sha256": "65ee7cc13a199232e4dea886523516a4ccad973bcb74d74fc21cdc2b6cc44d7a"
+    },
+    {
+      "path": "01_codebase/tests/test_statistics.py",
+      "size_bytes": 2830,
+      "sha256": "0fe276f7d6492d7f13a0736ea7aad0e99bd70b3b93f41619616c9566cdbdac4e"
+    },
+    {
+      "path": "01_TRAINING_COMPARISON_VS_XBONE.md",
+      "size_bytes": 16938,
+      "sha256": "2de8ece2f1f0ed6a266ed975ca0e0a46ef4b8ebd8ebbe2dc1708ff3323b7dd7b"
+    },
+    {
+      "path": "02_wheels_and_dist/malleus_v2-2.1.0-py3-none-any.whl",
+      "size_bytes": 46668,
+      "sha256": "1443840c3c03365f3a0fb4c3e0a92cc06c6968ba50ba948cc64412b664aead7d"
+    },
+    {
+      "path": "02_wheels_and_dist/malleus_v2-2.1.0.tar.gz",
+      "size_bytes": 66740,
+      "sha256": "33929ece45f0b5688f583dc2ac46e3ca0e7ace31f8c3b8c275b9e55e63346577"
+    },
+    {
+      "path": "03_data_contracts_and_splits/DATA_REGENERATION_GUIDE.md",
+      "size_bytes": 1351,
+      "sha256": "d3cdaed085e137712fd48e17211504158a1fd8ea4d3716652d5824d2d55ec45d"
+    },
+    {
+      "path": "03_data_contracts_and_splits/dataset_provenance.json",
+      "size_bytes": 554,
+      "sha256": "44988ece7612a88da5372bfb5b0da5305356526383bbf696403730a13fb6f1bf"
+    },
+    {
+      "path": "03_data_contracts_and_splits/studies.npz",
+      "size_bytes": 4648070,
+      "sha256": "190dc2e17e198bf09b5c3809e1aba46bf735c4b01d05e3f623c047fa48dd4643"
+    },
+    {
+      "path": "03_data_contracts_and_splits/studies_manifest.csv",
+      "size_bytes": 2214717,
+      "sha256": "0eb51919a2f615d6ee13a12dd668383d92addcd90008f09850c469f5696fe237"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/malleus_v2_runs/epoch_trajectories_all_runs.csv",
+      "size_bytes": 14868,
+      "sha256": "cd1f6126788bdcd44811bdc8b677ed6c262a70ef7a197dd73bdb66a766587451"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/malleus_v2_runs/seed_43/best.pt",
+      "size_bytes": 112796535,
+      "sha256": "e101e8fb38a38aa4c6683b1bcf9eb0d907688e21acba5591d8b8e445f799a7fe"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/malleus_v2_runs/seed_43/config.yaml",
+      "size_bytes": 899,
+      "sha256": "c91720b5aa4175ba4508bb1faac62e872a8f3117dd5c4f293c1b910fe201212e"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/malleus_v2_runs/seed_43/history.json",
+      "size_bytes": 3583,
+      "sha256": "186a2e9b0001d86de0a91be720af43a2f7ceb5c790c233ae665d37d3e6bd9d19"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/malleus_v2_runs/seed_43/provenance.json",
+      "size_bytes": 135,
+      "sha256": "9a2bf8411d3df5133803f52223434c0f36e6b1d9fa4944653baae04fa9e74dca"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/malleus_v2_runs/seed_43/validation_predictions.csv",
+      "size_bytes": 100112,
+      "sha256": "ae3e5031795e6d15a4ed5507bb81936076bb6ae73e237889c47a009f1afc430e"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/malleus_v2_runs/seed_44/best.pt",
+      "size_bytes": 112796535,
+      "sha256": "c8848b9e1d66f5a211501b29e93c5ab6d34c8d49757ecc3df99b01af19382160"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/malleus_v2_runs/seed_44/config.yaml",
+      "size_bytes": 899,
+      "sha256": "c91720b5aa4175ba4508bb1faac62e872a8f3117dd5c4f293c1b910fe201212e"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/malleus_v2_runs/seed_44/history.json",
+      "size_bytes": 3227,
+      "sha256": "c9b4f1f121331ab76f5f9981cf40ee837e17c61a1688e86db16d4f93eca66a8c"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/malleus_v2_runs/seed_44/provenance.json",
+      "size_bytes": 135,
+      "sha256": "f7a97f28e4b07121512b965edf3d759f342bcd6cd1bb552595bffa94ca515c58"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/xbone_reference_logs/attention_s43_scratch_a_training_log.csv",
+      "size_bytes": 2098,
+      "sha256": "f96b63ff066a2e8b3ce6cb72b7a1fcfc21459ee2616a4d68069bfde0cb9e8723"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/xbone_reference_logs/attention_s43_scratch_b_training_log.csv",
+      "size_bytes": 2098,
+      "sha256": "b1d58631e8f81f8a8e96da43e7a5f9291797d4341040deb135be64dc6a688129"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/xbone_reference_logs/attention_s43_training_log.csv",
+      "size_bytes": 1803,
+      "sha256": "33dd268b642294161e77665e32f4393f868d573d246ccea448a21415b247da4d"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/xbone_reference_logs/max_pool_s43_training_log.csv",
+      "size_bytes": 2098,
+      "sha256": "d527376c013be0b5538d9efef90d2d42e0b6b61da433c2ac6f34d76a3a1fd60c"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/xbone_reference_logs/max_pool_s44_training_log.csv",
+      "size_bytes": 2098,
+      "sha256": "30015a83038e089286f3504c672e8fd3140ef2973408309af79f2b04123282d9"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/xbone_reference_logs/max_pool_s45_training_log.csv",
+      "size_bytes": 2098,
+      "sha256": "587d86e11b3831410fda7a46506ff15f2da7bf5a024c0d2c076a067b1ffc51ac"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/xbone_reference_logs/mlp_s43_training_log.csv",
+      "size_bytes": 2098,
+      "sha256": "510c3689a646d1f586a5c17312b18713a97d712a656f0dc38495ea007ae0e7f0"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/xbone_reference_logs/parity_results_raw.csv",
+      "size_bytes": 36452,
+      "sha256": "c7b0b3565cc277df4cdee786dbecc91ab0a6e38157133b189a64f706be4a4196"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/xbone_reference_logs/xbone_headline_reference_metrics.json",
+      "size_bytes": 2106,
+      "sha256": "39bff882fd76e1beb8a984b28b0262a99913b1209be9095ba32fdc8a3be3d693"
+    },
+    {
+      "path": "04_trained_checkpoints_and_logs/xbone_reference_logs/xbone_parity_summary_clean.csv",
+      "size_bytes": 634,
+      "sha256": "a242cae52cc729f191e74ed182f47185e5bb5d1b0b62473673bb68ebda0bddbd"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/comparison_figures/calibration_improvement_comparison.png",
+      "size_bytes": 68737,
+      "sha256": "8237a0685d4bb6792399fd2653615dc9889a650859125162c7e1ee03039718e1"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/comparison_figures/epoch_trajectories_malleus_vs_xbone.png",
+      "size_bytes": 181150,
+      "sha256": "d3380ec2ee6818fffa400140c0ebe64871bc2a680895134c06682df513161f86"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/comparison_figures/per_anatomy_auc_comparison.png",
+      "size_bytes": 59306,
+      "sha256": "3cefabf4384c901684a10e6ce71083be4a999a69b5e7c34968ccec58bbc6de3c"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/disparities.json",
+      "size_bytes": 2269,
+      "sha256": "6a889f86813c791e2de2f280cf72f50a2ed7c885b49a9a848af92bbee7d3f691"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/evaluated_predictions.csv",
+      "size_bytes": 118896,
+      "sha256": "e9ccdc4113cf78e215bfe34d2f4bbcaee4d6cf50ae7baf62912203ca76671500"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/overall.csv",
+      "size_bytes": 1263,
+      "sha256": "d5c634e54906690090bc01613713231ab68cb794fe42e3730be8615274410466"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/overall.json",
+      "size_bytes": 1599,
+      "sha256": "e67c71bf3c8100a8d2087487cc5955de82538b57898d31310d5413a534f9bf91"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/pr.png",
+      "size_bytes": 34354,
+      "sha256": "b91ab4515aab057cbb05a3c62c524567e7febb112c2500316dac49c5827c2332"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/protocol.json",
+      "size_bytes": 344,
+      "sha256": "cda3c14b2aa7cf223e38e7420eccb8a050dd4c5aff74e7e1694ba3076f1cc0c8"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/reliability.png",
+      "size_bytes": 73384,
+      "sha256": "fea1026a4a5d1ccb4b6015e9cd07162e42deba02ec5b985493eda42392c8f94b"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/report.html",
+      "size_bytes": 278224,
+      "sha256": "0fc80817e9be29aeab1d21da12f6c95a3aacecf9bdc1c308a315259b463d2f86"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/report.md",
+      "size_bytes": 1527,
+      "sha256": "c423e1a1c900a6fe0ff831dd8f23b2a0b02fbdd615b14644ccee01ffdce658ce"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/roc.png",
+      "size_bytes": 46289,
+      "sha256": "5a81088918502452da9f96e3ca5de54159c058e6ffc66759a60a1e410c9f96ba"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/subgroup_roc_auc.png",
+      "size_bytes": 39745,
+      "sha256": "c91ab03d6d66f570c6070f6908845178b35e78b67e984040d1703bcf342a2f57"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/subgroups.csv",
+      "size_bytes": 5359,
+      "sha256": "e6a9937a46fe57ed746cee29708d428ff5a131b8229d48221f4d0e8e3ca64e65"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0500/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/disparities.json",
+      "size_bytes": 2270,
+      "sha256": "4192685d52c706b96a39d33ea6cf367e72f92739da7ee95911d5a1728b6a583e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/evaluated_predictions.csv",
+      "size_bytes": 118896,
+      "sha256": "e9ccdc4113cf78e215bfe34d2f4bbcaee4d6cf50ae7baf62912203ca76671500"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/overall.csv",
+      "size_bytes": 1250,
+      "sha256": "ffc213a406defebd62170bd4a106d88382fb1d55bebf54922d3d19313c85dfa0"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/overall.json",
+      "size_bytes": 1586,
+      "sha256": "46922d4cb1c791007f66fbc6ecdad5000b5aa2111ae7345d8ea365032538fb31"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/pr.png",
+      "size_bytes": 34354,
+      "sha256": "b91ab4515aab057cbb05a3c62c524567e7febb112c2500316dac49c5827c2332"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/protocol.json",
+      "size_bytes": 346,
+      "sha256": "cdd9c5eec631c6eb55d04359e2b232b179a58565eebf5e867def2fc376520e8d"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/reliability.png",
+      "size_bytes": 73384,
+      "sha256": "fea1026a4a5d1ccb4b6015e9cd07162e42deba02ec5b985493eda42392c8f94b"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/report.html",
+      "size_bytes": 278232,
+      "sha256": "cbd1c0e7334fbfce9c6ae4c23e524fe414a1acdbb6d544c2a9915e0437ad7e2e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/report.md",
+      "size_bytes": 1527,
+      "sha256": "31dce3c11ed2019e9d7a8a552fab0f18653e46b59995a5450420664b7e4181e5"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/roc.png",
+      "size_bytes": 46289,
+      "sha256": "5a81088918502452da9f96e3ca5de54159c058e6ffc66759a60a1e410c9f96ba"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/subgroup_roc_auc.png",
+      "size_bytes": 39745,
+      "sha256": "c91ab03d6d66f570c6070f6908845178b35e78b67e984040d1703bcf342a2f57"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/subgroups.csv",
+      "size_bytes": 5354,
+      "sha256": "ac9737711d2a99e7dc312283ee184877e5be215479877e0089ecf3de0b485d43"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_ens_val_tau0563/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/calibration.json",
+      "size_bytes": 120,
+      "sha256": "cf2197f77b34b6906ceb4fa949a00ec75439d53d1eaade84f9b57a1c3b50870e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/disparities.json",
+      "size_bytes": 2210,
+      "sha256": "90df1047b6747a6ca3218bbc0a65187370985e513e687125fbde6115f0497af2"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/evaluated_predictions.csv",
+      "size_bytes": 115325,
+      "sha256": "90fc34b2facc527d5acbc28443a3f9f798ecb6674746a1937ffe6b9434c97dfc"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/overall.csv",
+      "size_bytes": 1239,
+      "sha256": "6393a4c840386c316562a74118df49a700bed709c2b55d41259614beaf1eaff1"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/overall.json",
+      "size_bytes": 1575,
+      "sha256": "3808969b83c113a871a01bb4a9496f6c84e583f70446bdedbaf70232b0827f51"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/pr.png",
+      "size_bytes": 34817,
+      "sha256": "e375d80c9b06201fe1a5bfd16a87b68d0048e928eb5ffda85f921fbe621224d0"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/protocol.json",
+      "size_bytes": 364,
+      "sha256": "f927684f96c926d4648ecbc7a8541c57ddee310e870ca3f81d775414fee58d2f"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/reliability.png",
+      "size_bytes": 77027,
+      "sha256": "65f68a76f63c0d1450113ca8b76644c1886fcf13d49b6ad4a1aea44d3bd37059"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/report.html",
+      "size_bytes": 291275,
+      "sha256": "8a142eab337e6fdf92f0d73645a5a7e6307f4ef50327bf8fb33ce97db6dc8bc4"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/report.md",
+      "size_bytes": 1525,
+      "sha256": "d1d93786b4bb31aea0bec1e4d8d5eaa444c4e635e0694601b38cfcfe5edc9155"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/roc.png",
+      "size_bytes": 45909,
+      "sha256": "2e9ca9c426661f34e82635baf4c859f5dafb6bdfce32cb311589b85ee274e449"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/subgroup_roc_auc.png",
+      "size_bytes": 39715,
+      "sha256": "bd39a32854ec491fc980369432c5977f5fa1c7955aeb29bfdb3589c5e7fe8dc2"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/subgroups.csv",
+      "size_bytes": 5244,
+      "sha256": "3138f65a5b1a9b38742a6ac3b24bdf3acd01ae54b2a5b26a017fa0bfadf41d81"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_calibrated_tau0500/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_robustness/robustness.csv",
+      "size_bytes": 618,
+      "sha256": "78fd806e7fd70e563a53eaf4e04a0cc7acb197a0a9063502e6ae768d998be4e6"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_robustness/robustness_summary.csv",
+      "size_bytes": 409,
+      "sha256": "ec46db476ab319af0d827b25634eaf70d7e46fc62d26ea5acd24949e37f0f0a1"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/disparities.json",
+      "size_bytes": 2206,
+      "sha256": "422bff2f1f24fb45f72d490ff757c9fea5bdafd6a91ff756f6b5f2a83715284d"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/evaluated_predictions.csv",
+      "size_bytes": 115067,
+      "sha256": "fc40e89c97274c5f99ad684b1be914ab7e952197bcb4ecf92a5fc326d5a1be2a"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/overall.csv",
+      "size_bytes": 1236,
+      "sha256": "683170a43f6d8a5286bf04a3b7390a4d6a734b63e19a314c07bbc4f538fe81e8"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/overall.json",
+      "size_bytes": 1572,
+      "sha256": "6c619f8e8822381c90e07698cb6a79ff2f86edcff10d334b4b895774dc6cf219"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/pr.png",
+      "size_bytes": 34817,
+      "sha256": "e375d80c9b06201fe1a5bfd16a87b68d0048e928eb5ffda85f921fbe621224d0"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/protocol.json",
+      "size_bytes": 331,
+      "sha256": "e259b82243169cacbe93818ced7cd729a4258862088709fed23e3d6b234af387"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/reliability.png",
+      "size_bytes": 73761,
+      "sha256": "c0088658e23ab86f416b6381f97d8f7efac16a58b9d44bb81c9d7fc01d9aeb1f"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/report.html",
+      "size_bytes": 291281,
+      "sha256": "b6d216ad105d2dae9bd2488e6ee9fb7bcf075d051f9185d91ac0e59143f87d5f"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/report.md",
+      "size_bytes": 1525,
+      "sha256": "c1c18488b35689aebad55c0ea50f4667f159e97980c53fdafec663625538c260"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/roc.png",
+      "size_bytes": 45909,
+      "sha256": "2e9ca9c426661f34e82635baf4c859f5dafb6bdfce32cb311589b85ee274e449"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/subgroup_roc_auc.png",
+      "size_bytes": 39715,
+      "sha256": "bd39a32854ec491fc980369432c5977f5fa1c7955aeb29bfdb3589c5e7fe8dc2"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/subgroups.csv",
+      "size_bytes": 5252,
+      "sha256": "a674d49ba1c4922f20751ead63dd094b0ff1095d2618af51a48c877f8a570b58"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0500/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/disparities.json",
+      "size_bytes": 2250,
+      "sha256": "073034a495c7d95c6a67bb1e723fb6ffaa8c1a57414e997f1f9c70884d86b35e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/evaluated_predictions.csv",
+      "size_bytes": 115067,
+      "sha256": "fc40e89c97274c5f99ad684b1be914ab7e952197bcb4ecf92a5fc326d5a1be2a"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/overall.csv",
+      "size_bytes": 1236,
+      "sha256": "2487f9ca61406781a1c29eda608cbfc6fa4d5cd0ea171fbcd6ec57fcb20e73d5"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/overall.json",
+      "size_bytes": 1572,
+      "sha256": "21cf1df4614ebfa20ecd3a837d6bbfc8e9a65deb7fbca61e721b574345cd4984"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/pr.png",
+      "size_bytes": 34817,
+      "sha256": "e375d80c9b06201fe1a5bfd16a87b68d0048e928eb5ffda85f921fbe621224d0"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/protocol.json",
+      "size_bytes": 333,
+      "sha256": "feb90dd9dd01db5d19d77bc5bcdbda499555a9f46a219b2c309a378262a1304f"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/reliability.png",
+      "size_bytes": 73761,
+      "sha256": "c0088658e23ab86f416b6381f97d8f7efac16a58b9d44bb81c9d7fc01d9aeb1f"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/report.html",
+      "size_bytes": 291291,
+      "sha256": "f5086f84cd599bcfb303f1a75cb3ce31c57c40d9c58c7951454f287bb88a4ecf"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/report.md",
+      "size_bytes": 1525,
+      "sha256": "b2aa416978a6057120ad6ca93d1668695b231a9f455ba00645601fe80697340c"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/roc.png",
+      "size_bytes": 45909,
+      "sha256": "2e9ca9c426661f34e82635baf4c859f5dafb6bdfce32cb311589b85ee274e449"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/subgroup_roc_auc.png",
+      "size_bytes": 39715,
+      "sha256": "bd39a32854ec491fc980369432c5977f5fa1c7955aeb29bfdb3589c5e7fe8dc2"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/subgroups.csv",
+      "size_bytes": 5254,
+      "sha256": "baaed4e54741f26664ae7fd2b10de4cb29e8ebe8d780b72695a1f1dbb9880d32"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_test_tau0563/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/disparities.json",
+      "size_bytes": 2249,
+      "sha256": "c66a736b258d520e09e36e43261cebb6f1904608d78f997fced06ff953b7dfa0"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/evaluated_predictions.csv",
+      "size_bytes": 100112,
+      "sha256": "ae3e5031795e6d15a4ed5507bb81936076bb6ae73e237889c47a009f1afc430e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/overall.csv",
+      "size_bytes": 1254,
+      "sha256": "dc10322bdc50e1d70749a8684bd446d3bd1124eb546362e7e1a94436c6e845d3"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/overall.json",
+      "size_bytes": 1590,
+      "sha256": "608098447bff44774544440d53e42fd9ceba5333a7ada362b8d48d0d61191499"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/pr.png",
+      "size_bytes": 34700,
+      "sha256": "cc5f0b3e06dbe50f958cb41f0d79257cac21230fdb9585e8fe7b77f672f0155e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/protocol.json",
+      "size_bytes": 337,
+      "sha256": "c7ba52a8030bedaea0c2e46db72202a6ff31361c1c0310d9c94e79e27e26e0b6"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/reliability.png",
+      "size_bytes": 75599,
+      "sha256": "a57854a298e3ae0b4220472dd7afd7ddff9369ecded765775363f8c1c766c1bb"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/report.html",
+      "size_bytes": 269820,
+      "sha256": "e354fd0aec82930de795d214d75dac8550665b3098976b225c15939a482c0735"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/report.md",
+      "size_bytes": 1527,
+      "sha256": "9cd604b261f73dc387fa1cdfa5a54dcceec5177903a1a908d1ee26d67390f964"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/roc.png",
+      "size_bytes": 50586,
+      "sha256": "92a248baab17039d3e64551d4fd7d82d936a5ba1babc94053b162d42815c8beb"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/subgroup_roc_auc.png",
+      "size_bytes": 39760,
+      "sha256": "059c385aa8c2d09676f2ec10eb24bc49351cc956c53525ab83089e08dc47d196"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/subgroups.csv",
+      "size_bytes": 5295,
+      "sha256": "1612b5a25d7eba252f0811aa1f5af3037c0ec9e8abbe4495337bdb121c24075e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0500/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/disparities.json",
+      "size_bytes": 2233,
+      "sha256": "dd0f1883d04d5c22677cfd74377d50a11a4447c02c399a22dfda20f6c37a4d9a"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/evaluated_predictions.csv",
+      "size_bytes": 100112,
+      "sha256": "ae3e5031795e6d15a4ed5507bb81936076bb6ae73e237889c47a009f1afc430e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/overall.csv",
+      "size_bytes": 1245,
+      "sha256": "76fefe09080221167a7a6676a70adf56509bd0349d60fece6082cd227529867c"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/overall.json",
+      "size_bytes": 1581,
+      "sha256": "5850abe9b1e8c43b91e4a10f7539f028a9abdd9df7eedd3d31aa847dd6b79873"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/pr.png",
+      "size_bytes": 34700,
+      "sha256": "cc5f0b3e06dbe50f958cb41f0d79257cac21230fdb9585e8fe7b77f672f0155e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/protocol.json",
+      "size_bytes": 339,
+      "sha256": "67f585c511db7d2f0a8dc02fe0cec6f4be9290b183bd91abab55dd6b60be0210"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/reliability.png",
+      "size_bytes": 75599,
+      "sha256": "a57854a298e3ae0b4220472dd7afd7ddff9369ecded765775363f8c1c766c1bb"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/report.html",
+      "size_bytes": 269833,
+      "sha256": "0d0f18fbd79808c9ac49b6e02b6e3d6ae89a91cce36a57f7dc2311bad6667366"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/report.md",
+      "size_bytes": 1527,
+      "sha256": "5a7415f7528c2b428ab903669e5c1014bfe3fc318a41ef7727e3f58d1a30f251"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/roc.png",
+      "size_bytes": 50586,
+      "sha256": "92a248baab17039d3e64551d4fd7d82d936a5ba1babc94053b162d42815c8beb"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/subgroup_roc_auc.png",
+      "size_bytes": 39760,
+      "sha256": "059c385aa8c2d09676f2ec10eb24bc49351cc956c53525ab83089e08dc47d196"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/subgroups.csv",
+      "size_bytes": 5236,
+      "sha256": "465a66cc50894e7a02a3fe90e4a5cbbbb8eaac9cd04cba0d5b0543923b8d76bf"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s43_val_tau0563/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/calibration.json",
+      "size_bytes": 121,
+      "sha256": "df58b13f0ce3d79f3f1852c9baaadfeced4f5e2e31eb8c09e16a29311c01c101"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/disparities.json",
+      "size_bytes": 2252,
+      "sha256": "5c583033e881bd40f6723e5152a0ea7932f48abf28eeadc09f084b766e0cb6ea"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/evaluated_predictions.csv",
+      "size_bytes": 115270,
+      "sha256": "c18993f79d162c4e119a54509b2a14c098036c44ece8d9b836229c7ca20bc075"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/overall.csv",
+      "size_bytes": 1241,
+      "sha256": "81ca9dc6c90c747061bbe1b550dcacff992dc40a4854693fee963170e1cceec6"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/overall.json",
+      "size_bytes": 1577,
+      "sha256": "22dfefd300d232b35303093c1e5c14afab328f529e64095ec50f6713e029dde3"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/pr.png",
+      "size_bytes": 35338,
+      "sha256": "57fb7c5fb9bcdbec3b74efa3aae93c3aba408197570ab4f6f1f3292b26cf9862"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/protocol.json",
+      "size_bytes": 364,
+      "sha256": "8a4b189b1894282bdb9f9ac248188991488988d0bb3604765f8e462b7e10b585"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/reliability.png",
+      "size_bytes": 76546,
+      "sha256": "7e3a3e0ebd7b8aa9d670cc9f1f8bbdeb359175ae19e534e1fb72d14d6c78f32e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/report.html",
+      "size_bytes": 291278,
+      "sha256": "102ce3215c950eac39513b5cfd8c5b660bbc0e20e6e99409c68ca352bedd2a98"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/report.md",
+      "size_bytes": 1525,
+      "sha256": "284ebcff348395314a6121a1b10e4a10bf96dc902631a1b4c0bc96fd19aecdd4"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/roc.png",
+      "size_bytes": 46366,
+      "sha256": "b1d6c7cfabe887c898f5ec5590d23779d6f764c44d32d0ea5e60efb163d2d3e6"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/subgroup_roc_auc.png",
+      "size_bytes": 39757,
+      "sha256": "63fa2727549008700e42db44a036b2ad53769ba5b5fc2e1d58381210a84d87cf"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/subgroups.csv",
+      "size_bytes": 5342,
+      "sha256": "1423f6258b6cee679bfbd1b63f27d6f6ffbcb25a5a206a7c8a4a19017192a48d"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_calibrated_tau0500/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/disparities.json",
+      "size_bytes": 2246,
+      "sha256": "29c4c171b3adca4353e5769b042d0ba9371f112c2efc73cfafc14a540df009c9"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/evaluated_predictions.csv",
+      "size_bytes": 115089,
+      "sha256": "162ae92a0d60bec5b915d3995ea2062266d0c6beb8d1359aca099ffd8190b10f"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/overall.csv",
+      "size_bytes": 1240,
+      "sha256": "665747b58911438c1d3ec03127b4d8a5a5aa2ecf768295b24d4b4c6ac7531208"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/overall.json",
+      "size_bytes": 1576,
+      "sha256": "e5a8506d56f82f151003a7c7f6656773e6d08c2b6301fa6a4e9117e1d8ea52b6"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/pr.png",
+      "size_bytes": 35338,
+      "sha256": "57fb7c5fb9bcdbec3b74efa3aae93c3aba408197570ab4f6f1f3292b26cf9862"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/protocol.json",
+      "size_bytes": 331,
+      "sha256": "b5b38ce0e6adf92aa2934042b65fe71861306411662b6bf5365de7afd9bd2b7c"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/reliability.png",
+      "size_bytes": 73244,
+      "sha256": "20fa94f67c36f53ae8bd210b1b90e767331e11fd934cfa1e78c70b382a11c10b"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/report.html",
+      "size_bytes": 291283,
+      "sha256": "215e8bfd3ca0f13944c8a075208feae4df4871f93496cbb65d0d4b121024eb24"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/report.md",
+      "size_bytes": 1525,
+      "sha256": "80af8ed13872dc9ded39d2e3439e5a95a2011014e27c9c380376a313bf52c21a"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/roc.png",
+      "size_bytes": 46366,
+      "sha256": "b1d6c7cfabe887c898f5ec5590d23779d6f764c44d32d0ea5e60efb163d2d3e6"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/subgroup_roc_auc.png",
+      "size_bytes": 39757,
+      "sha256": "63fa2727549008700e42db44a036b2ad53769ba5b5fc2e1d58381210a84d87cf"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/subgroups.csv",
+      "size_bytes": 5330,
+      "sha256": "683843713ee4987eb021f1d9ce925da18554befaa0c2149abf6e5e9f23d153a4"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_test_tau0500/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/disparities.json",
+      "size_bytes": 2261,
+      "sha256": "1a31279feec41f6972e29515d3e696e07bca4eb3233d781e3132955d0212860f"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/evaluated_predictions.csv",
+      "size_bytes": 110501,
+      "sha256": "20824c33f645bcad84e906ec512fd4860efd094ccf2bb90f15eb2526b0c6071f"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/overall.csv",
+      "size_bytes": 1250,
+      "sha256": "a91740779b442694d1fa7563aa490d9f40d1c367c973f676075c5b4e049ddcbf"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/overall.json",
+      "size_bytes": 1586,
+      "sha256": "4a2b7b10932c767912311fa31f95bef80d697f125ced15a205c67a49267f7753"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/pr.png",
+      "size_bytes": 35051,
+      "sha256": "49329fea3236edc66c74fed894a1a8c6a855cbf9a8f4f58d64bda322342f9ae1"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/protocol.json",
+      "size_bytes": 337,
+      "sha256": "f4c8f198326918229b686c4925de03c7ed86d5e2494eb6b5e3f2ac3df1577fe8"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/reliability.png",
+      "size_bytes": 73498,
+      "sha256": "baeec70bf321de5c48541a8800846868052b6c959834dee1a3477ed0ad8b2c7d"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/report.html",
+      "size_bytes": 269819,
+      "sha256": "823cd4853a8f87a92722f957b5539d9b4cd99750512a3fec2f8c25e624c32f78"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/report.md",
+      "size_bytes": 1527,
+      "sha256": "80d68f9b1d6eca81c5528c540a976d7be43f4044eadfe94ed30c25b00d616cb2"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/roc.png",
+      "size_bytes": 46377,
+      "sha256": "2305f721ec46517bbb9782c9d27286946e06130b000335522ffa0bab7837e616"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/subgroup_roc_auc.png",
+      "size_bytes": 39406,
+      "sha256": "a5c8ffc9ac6552211a6013929afe1b75eea6c6523c57caf96cae8dbff9966e79"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/subgroups.csv",
+      "size_bytes": 5348,
+      "sha256": "06ce0b476f8415f82e0d226a23cf03d192b60cb92c55493b89004933edce5867"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0500/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/disparities.json",
+      "size_bytes": 2245,
+      "sha256": "ec998ac644d231ad8b6e080bbff2998f5ee940755dd9d784c90c263c5c56c758"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/evaluated_predictions.csv",
+      "size_bytes": 110501,
+      "sha256": "20824c33f645bcad84e906ec512fd4860efd094ccf2bb90f15eb2526b0c6071f"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/overall.csv",
+      "size_bytes": 1256,
+      "sha256": "f68e9214e939078124c30ba145f2107ba687cab6b0e4b1854c3af2c66d4d98ee"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/overall.json",
+      "size_bytes": 1592,
+      "sha256": "438ba0adc99a854ed068cca5d5310c00c54c87837d364b8caa5c2f96d14a15f6"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/pr.png",
+      "size_bytes": 35051,
+      "sha256": "49329fea3236edc66c74fed894a1a8c6a855cbf9a8f4f58d64bda322342f9ae1"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/protocol.json",
+      "size_bytes": 339,
+      "sha256": "39fadc32b39a795faecec8bacb29c66ded3d2a32ca1df92d36b24005863b7ea3"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/reliability.png",
+      "size_bytes": 73498,
+      "sha256": "baeec70bf321de5c48541a8800846868052b6c959834dee1a3477ed0ad8b2c7d"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/report.html",
+      "size_bytes": 269834,
+      "sha256": "ce7b719d6af048d009216f3e6f8d4ce38534dd4f99e79752faeef11eb3d825ac"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/report.md",
+      "size_bytes": 1527,
+      "sha256": "ca339c388015a85077414497f81f0fb9d3337ecd043e5b7db4392fa164dadeb5"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/roc.png",
+      "size_bytes": 46377,
+      "sha256": "2305f721ec46517bbb9782c9d27286946e06130b000335522ffa0bab7837e616"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/subgroup_roc_auc.png",
+      "size_bytes": 39406,
+      "sha256": "a5c8ffc9ac6552211a6013929afe1b75eea6c6523c57caf96cae8dbff9966e79"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/subgroups.csv",
+      "size_bytes": 5378,
+      "sha256": "8b2e5cd571e2bf58b352ba005ebb435ba2e00916e7394a8045ea35ae71986bac"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_s44_val_tau0563/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/malleus_v2_predictions.csv",
+      "size_bytes": 440610,
+      "sha256": "17222a3ff77cf0fdeb19ff4157b304086b794ba7ce8a6ca5affa2e03b6d879a0"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/master_evaluation_summary.csv",
+      "size_bytes": 7037,
+      "sha256": "cfc7bc2d192c68180e7a471bcb3b79f7637e71b307c5095d095f78630cc80ddf"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/paired_s43_vs_s44_test/report.html",
+      "size_bytes": 4002,
+      "sha256": "f249a0dc3860e0ccf194c91701c726c4866ec7590000b4a7e8126eb34564868b"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/paired_s43_vs_s44_test/statistical_comparisons.csv",
+      "size_bytes": 1987,
+      "sha256": "975f2467d2073cc65bc99ffacfc562e0bfe4b09d0b5e24701464a482c8e97916"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/paired_vs_xbone_val_tau0500/report.html",
+      "size_bytes": 5076,
+      "sha256": "0eb40dd87ced232e25796f075b1aca7f81f6021f25e8d59f83be3ca4e4f44b47"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/paired_vs_xbone_val_tau0500/statistical_comparisons.csv",
+      "size_bytes": 2702,
+      "sha256": "fced1af5c556e19b075e008d8337ef499a9a508926d27e33e5880699a04395a9"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/paired_vs_xbone_val_tau0563/report.html",
+      "size_bytes": 5084,
+      "sha256": "4baf07dff7f61c6987f0dcaabdcd5cd1a97c334ff0a2eedcb375addf5f41ee1c"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/paired_vs_xbone_val_tau0563/statistical_comparisons.csv",
+      "size_bytes": 2712,
+      "sha256": "f4f610e21181f4d3dda6a32476a9cf3595fbb8c54a713e40e242297816b7e44e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/per_anatomy_head_to_head.csv",
+      "size_bytes": 64877,
+      "sha256": "78bcecdafef8e7f52d0b037f8149bae0eecfa0d0bfc210ad1dc1ebf70deebb98"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/test_head_to_head_predictions.csv",
+      "size_bytes": 359863,
+      "sha256": "75682deaa7b9252705f803d4748c9f6c2d351f1678d393b78dc530cbd11f3671"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/validation_head_to_head_predictions.csv",
+      "size_bytes": 450706,
+      "sha256": "589f9cbe5993d802f6a5c2404bd08f28a8259a02a32832f85e08eac65d87473e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/disparities.json",
+      "size_bytes": 2262,
+      "sha256": "5bedbe8e80074e4facc9e58f4084d383c55dfdc2953a3db5fff1b5d57a07e237"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/evaluated_predictions.csv",
+      "size_bytes": 116560,
+      "sha256": "caaa413e079bee55359c5848489ce45c464b2004e41d099dcdde9a38993dc71e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/overall.csv",
+      "size_bytes": 1261,
+      "sha256": "cf0ad669166be1176e6324388556d2d0c78f41034b1a07be53c03f4f47e3e3f1"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/overall.json",
+      "size_bytes": 1597,
+      "sha256": "3431d46e55b195d93c00158d685b0ea11707b0de54f541ed3e45f2686a722df5"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/pr.png",
+      "size_bytes": 34268,
+      "sha256": "95b0d4f213af0f9c26591a2f8d47b21db91e3804f62614929bd965d9e2907ccf"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/protocol.json",
+      "size_bytes": 342,
+      "sha256": "46a172a62d45e1f073d2d036de5b1edf14d769f1c6af55ad75c327069752134f"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/reliability.png",
+      "size_bytes": 74770,
+      "sha256": "ef2add6585f15fda81dc4c9a55303ff949b9373b350f7b593ce99252a8d32b04"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/report.html",
+      "size_bytes": 275824,
+      "sha256": "f32ed1a20385561588cff32cb9bcf9d582d5a076e4ad94aad5f10c8d96e41f78"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/report.md",
+      "size_bytes": 1527,
+      "sha256": "c5d0924a41a900dd999688ab866dbf989eabf7858b4492493e60868b56470df2"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/roc.png",
+      "size_bytes": 45229,
+      "sha256": "eee66d0ce9113332300af802d2fd98297c00012e272fcd88cc0b6c1dd84712db"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/subgroup_roc_auc.png",
+      "size_bytes": 39830,
+      "sha256": "51b46baf6437acc4d2d69f266b94eb19157fe35711ead252fdbc49e7eee7c42a"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/subgroups.csv",
+      "size_bytes": 5431,
+      "sha256": "b3d0f93431bc6eaa72791de01ddee7919c83d2332e92bd8de271538a8160d701"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0500/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/disparities.json",
+      "size_bytes": 2266,
+      "sha256": "0d0cfe891866728b8bfabfdcae9eebcfd0e3fae72345060e9f7e5ec2ea1e2de2"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/evaluated_predictions.csv",
+      "size_bytes": 116560,
+      "sha256": "caaa413e079bee55359c5848489ce45c464b2004e41d099dcdde9a38993dc71e"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/overall.csv",
+      "size_bytes": 1264,
+      "sha256": "0b4003c036a19504703129b074bf4ed38bdaee1e78dc49d5c6c9782e0b0408ab"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/overall.json",
+      "size_bytes": 1600,
+      "sha256": "d5df03edd7bc558d7afbc3c6028a14c9f1c92268374f4b541c68934f8d8eddce"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/pr.png",
+      "size_bytes": 34268,
+      "sha256": "95b0d4f213af0f9c26591a2f8d47b21db91e3804f62614929bd965d9e2907ccf"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/protocol.json",
+      "size_bytes": 344,
+      "sha256": "5ebaa06b8b97e3abc6cb83876018adc8ceb152fb5fb95c469c6b0b8fcde94caa"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/reliability.png",
+      "size_bytes": 74770,
+      "sha256": "ef2add6585f15fda81dc4c9a55303ff949b9373b350f7b593ce99252a8d32b04"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/report.html",
+      "size_bytes": 275836,
+      "sha256": "2659d3b7876f78ab42733c3c588f69b9cec408a4702a6ecd5ba94c960079fbfd"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/report.md",
+      "size_bytes": 1527,
+      "sha256": "4f8865ede854f63a0c659d8a4130a22c259d1ef2d5228f3beaf228796c5d69b6"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/roc.png",
+      "size_bytes": 45229,
+      "sha256": "eee66d0ce9113332300af802d2fd98297c00012e272fcd88cc0b6c1dd84712db"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/subgroup_roc_auc.png",
+      "size_bytes": 39830,
+      "sha256": "51b46baf6437acc4d2d69f266b94eb19157fe35711ead252fdbc49e7eee7c42a"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/subgroups.csv",
+      "size_bytes": 5357,
+      "sha256": "0bb8e48987460408501a71ded11458f1648b2374b24ebb81bce1622bea7511f2"
+    },
+    {
+      "path": "05_evaluations_and_comparisons/xbone_val_tau0563/warnings.json",
+      "size_bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "06_governance_and_research_docs/CONTRIBUTION_AGREEMENT.md",
+      "size_bytes": 1577,
+      "sha256": "5a30a98d5f377d6fa86dd4a4efff5b6607ad42b83b9a9b9a1fc1ad30c2b24ad6"
+    },
+    {
+      "path": "06_governance_and_research_docs/decisions/2026-11-30-evaluation-framework.md",
+      "size_bytes": 3170,
+      "sha256": "5a5b0223cad7cd2a41ab1cf56f71a889bd8b1fb0dffcfd15df492fb58183f317"
+    },
+    {
+      "path": "06_governance_and_research_docs/EVALUATION_PROTOCOL.md",
+      "size_bytes": 2990,
+      "sha256": "1d92f0daa8e218f222939aa0d7bf2f9d6f6618d10ecacd0c2913fef631e43e64"
+    },
+    {
+      "path": "06_governance_and_research_docs/PROVENANCE.md",
+      "size_bytes": 2506,
+      "sha256": "ce64415f7c8b6c86a17886136ed93b365a71ffcfef25cf5c5bc32d0ded038d49"
+    },
+    {
+      "path": "06_governance_and_research_docs/research/BUILD_HISTORY.md",
+      "size_bytes": 700,
+      "sha256": "e17a76b119ced95462147e248471fb7fb503501cb3a699dca6de4fd4f8fc1b1b"
+    },
+    {
+      "path": "06_governance_and_research_docs/research/DEVELOPMENT_BLUEPRINT.md",
+      "size_bytes": 12725,
+      "sha256": "b8d11675b607ecb83845b6eb9bd1f22ec412b0029f371fca6efeb9c69c3f1176"
+    },
+    {
+      "path": "06_governance_and_research_docs/research/EXECUTIVE_BRIEFING.md",
+      "size_bytes": 9719,
+      "sha256": "17306c26735a7800fa095f2e2aecb22a5e19cdb00aee4dc38fe395155bb1ab16"
+    },
+    {
+      "path": "06_governance_and_research_docs/research/GAP_ANALYSIS_AND_V2_TARGETS.md",
+      "size_bytes": 6181,
+      "sha256": "5a0edffe51c2499614ef49ef9d0af5d568b8fb0836a6b3efa448bbe9c2e55074"
+    },
+    {
+      "path": "06_governance_and_research_docs/research/SOTA_LANDSCAPE_2026.md",
+      "size_bytes": 12952,
+      "sha256": "043e693ddbd64c73f8c6f54e2baaf6638ad2f63e41c4565116494f434d38f5e6"
+    },
+    {
+      "path": "06_governance_and_research_docs/V2_UPGRADE_ROADMAP.md",
+      "size_bytes": 4414,
+      "sha256": "f2aad7b06d2dbd83fa20291d41d34a60a49dd93003fb1272c7e73dc9dca2cf1a"
+    },
+    {
+      "path": "MALLEUS_V2_Code_Docs_Results_Portable.zip",
+      "size_bytes": 3822369,
+      "sha256": "6a8bb6b541cdd69c937c36b7e0e85facbaeee7755463e5c32e4fe6e977b716bb"
+    }
+  ]
+}

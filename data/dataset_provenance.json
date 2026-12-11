@@ -1,0 +1,23 @@
+{
+  "dataset": "MURA-v1.1",
+  "mura_root": "G:\\Downloads\\archive\\MURA-v1.1",
+  "studies": 14656,
+  "split_counts": {
+    "train": 12119,
+    "test": 1338,
+    "validation": 1199
+  },
+  "image_shape": [
+    14656,
+    4,
+    3,
+    320,
+    320
+  ],
+  "image_dtype": "float16",
+  "max_views": 4,
+  "truncated_studies": 274,
+  "test_policy": "patient-level stratified carve from train, seed=43, fraction=0.1",
+  "validation_policy": "official MURA validation preserved",
+  "sex_metadata": "unavailable in standard MURA manifests"
+}

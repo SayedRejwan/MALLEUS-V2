@@ -1,0 +1,10 @@
+{
+  "model": "malleus_full",
+  "seed": 43,
+  "split": "test",
+  "threshold": 0.5,
+  "threshold_origin": "externally supplied and frozen; no test-set optimization",
+  "calibration": "validation-fitted temperature scaling",
+  "subgroup_policy": "observed metadata only; no demographic inference",
+  "git_commit": "0f81403e101a49e2aac5763489f9953ab0e96674"
+}

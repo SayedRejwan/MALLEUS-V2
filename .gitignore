@@ -1,10 +1,7 @@
-# --- data / weights / outputs (never commit) ---
-data/
+# --- raw large datasets & >100MB checkpoints (checkpoints uploaded via GitHub Releases) ---
+data/studies_images/
 datasets/
 checkpoints/
-runs/
-results/
-outputs/
 weights/
 *.pth
 *.pt
@@ -16,7 +13,6 @@ __pycache__/
 *.pyc
 .venv/
 venv/
-dist/
 build/
 *.egg-info/
 .ruff_cache/
@@ -28,8 +24,9 @@ build/
 *.dcm
 app_logs/
 
-# --- os / ide ---
+# --- os / ide / local agent state ---
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
+.commandcode/

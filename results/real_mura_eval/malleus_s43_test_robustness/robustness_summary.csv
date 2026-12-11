@@ -1,0 +1,6 @@
+corruption,clean_roc_auc,mean_corrupted_roc_auc,worst_roc_auc,max_roc_auc_drop,max_f1_drop,max_ece_increase
+gaussian_noise,0.8642,0.6178333333333333,0.5267,0.3375,0.2751,0.0
+shot_noise,0.8642,0.6778666666666666,0.6228,0.2414,0.1183,0.0
+blur,0.8642,0.8269666666666667,0.7749,0.0893,0.0779,0.0
+contrast,0.8642,0.8543666666666668,0.8425,0.0216,0.0868,0.0
+brightness,0.8642,0.8645,0.8645,-0.0003,-0.004,0.0

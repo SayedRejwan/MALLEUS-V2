@@ -1,0 +1,72 @@
+{
+  "interpretation": "Descriptive subgroup disparities only; not an EEOC or legal fairness determination.",
+  "groups": [
+    {
+      "group_column": "anatomy",
+      "n_groups": 7,
+      "roc_auc": {
+        "higher_is_better": true,
+        "min": 0.8024302430243024,
+        "max": 0.8817934782608695,
+        "absolute_gap": 0.07936323523656708,
+        "min_max_ratio": 0.9099979335375757,
+        "worst_group": "HAND",
+        "best_group": "FOREARM"
+      },
+      "pr_auc": {
+        "higher_is_better": true,
+        "min": 0.7480223157734716,
+        "max": 0.9080694312564686,
+        "absolute_gap": 0.160047115482997,
+        "min_max_ratio": 0.8237501341042341,
+        "worst_group": "HAND",
+        "best_group": "FOREARM"
+      },
+      "f1": {
+        "higher_is_better": true,
+        "min": 0.34146341463414637,
+        "max": 0.8188976377952756,
+        "absolute_gap": 0.4774342231611292,
+        "min_max_ratio": 0.41697936210131337,
+        "worst_group": "HAND",
+        "best_group": "HUMERUS"
+      },
+      "sensitivity": {
+        "higher_is_better": true,
+        "min": 0.21212121212121213,
+        "max": 0.7761194029850746,
+        "absolute_gap": 0.5639981908638625,
+        "min_max_ratio": 0.2733100233100233,
+        "worst_group": "HAND",
+        "best_group": "HUMERUS"
+      },
+      "specificity": {
+        "higher_is_better": true,
+        "min": 0.8282828282828283,
+        "max": 0.9855072463768116,
+        "absolute_gap": 0.15722441809398335,
+        "min_max_ratio": 0.8404634581105169,
+        "worst_group": "SHOULDER",
+        "best_group": "FOREARM"
+      },
+      "brier": {
+        "higher_is_better": false,
+        "min": 0.15360389662463006,
+        "max": 0.2050301780560754,
+        "absolute_gap": 0.05142628143144534,
+        "min_max_ratio": 0.749177014237483,
+        "worst_group": "HAND",
+        "best_group": "FOREARM"
+      },
+      "ece": {
+        "higher_is_better": false,
+        "min": 0.13042914373534067,
+        "max": 0.1707273243537432,
+        "absolute_gap": 0.04029818061840251,
+        "min_max_ratio": 0.7639617397452702,
+        "worst_group": "ELBOW",
+        "best_group": "FINGER"
+      }
+    }
+  ]
+}
